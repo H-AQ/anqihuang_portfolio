@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="The Bold Leap: a group concept exploring gathering limits and time through a rotating clock interaction.">
+  <title>The Bold Leap — Anqi Huang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .leap-page{--leap:var(--highlight);--leap-ink:#191a1c;--leap-paper:#f4f2ee}
+    .leap-hero{position:relative;min-height:670px;overflow:hidden;padding:100px 10% 78px;background:var(--leap-ink);color:#f7f5f0;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:7%}
+    .leap-copy{position:relative;z-index:2}.leap-copy .eyebrow{color:#d8d1c6}.leap-copy h1{font:500 clamp(62px,8vw,112px)/.88 var(--serif);letter-spacing:-.07em;margin:28px 0}.leap-copy h1 em{color:var(--leap);font-weight:500}.leap-deck{max-width:510px;color:#c9c7c1;font-size:18px;line-height:1.7}.leap-copy .text-link{color:#f7f5f0}.leap-art{position:relative;min-height:460px;display:grid;place-items:center;isolation:isolate}.leap-disc{position:absolute;width:min(34vw,390px);aspect-ratio:1;border:1px solid #797770;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.leap-disc::before,.leap-disc::after{content:"";position:absolute;inset:14%;border:1px dashed #7e7b73;border-radius:50%}.leap-disc::after{inset:31%;border-style:solid}.leap-sun{position:absolute;width:min(17vw,195px);aspect-ratio:1;border-radius:50%;background:var(--leap);box-shadow:0 0 90px #F1C43659;display:grid;place-items:center;color:#1b1917;font:500 clamp(25px,4vw,47px)/.9 var(--mono);letter-spacing:-.08em;text-align:center;animation:leap-pulse 6s ease-in-out infinite alternate}.leap-dot{position:absolute;width:18px;height:18px;border-radius:50%;background:#f4f2ee;box-shadow:0 0 22px #ffffff88;animation:leap-orbit 12s linear infinite}.leap-dot:nth-of-type(3){width:12px;height:12px;background:var(--leap);animation-duration:18s;animation-direction:reverse}.leap-dot:nth-of-type(4){width:8px;height:8px;animation-duration:24s;animation-delay:-8s}.leap-hero-note{position:absolute;font:9px var(--mono);letter-spacing:.13em;color:#a8a69e}.leap-hero-note.top{top:3%;right:2%}.leap-hero-note.bottom{left:0;bottom:2%}.leap-hero-foot{position:absolute;left:10%;right:10%;bottom:25px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.1em;color:#a8a69e}
+    @keyframes leap-orbit{from{transform:rotate(0) translateX(min(17vw,195px)) rotate(0)}to{transform:rotate(360deg) translateX(min(17vw,195px)) rotate(-360deg)}}@keyframes leap-pulse{to{transform:scale(.92);filter:brightness(.85)}}
+    .leap-section{padding:90px 11%;display:grid;grid-template-columns:130px minmax(0,1.3fr) minmax(200px,.7fr);gap:38px;align-items:start;border-bottom:1px solid var(--line)}.leap-index{display:flex;gap:12px;font:10px var(--mono);letter-spacing:.09em;color:#8c8981}.leap-copy-block h2,.leap-gallery-head h2{font:500 clamp(38px,4.7vw,62px)/1.02 var(--serif);letter-spacing:-.045em;margin:0 0 24px}.leap-copy-block h2 em,.leap-gallery-head h2 em{color:var(--leap)}.leap-copy-block>p:not(.eyebrow){max-width:680px;color:#66645f;line-height:1.8}.leap-facts{border-top:1px solid #d5d1c8}.leap-facts div{padding:14px 0;border-bottom:1px solid #d5d1c8}.leap-facts span{display:block;font:9px var(--mono);letter-spacing:.1em;color:#8c8981;margin-bottom:5px}.leap-facts strong{font-size:13px;font-weight:600}.leap-prompt{grid-column:2/4;margin-top:12px;padding:24px 28px;border-left:3px solid var(--leap);background:#eeece6;font:500 clamp(20px,2.4vw,30px)/1.45 var(--serif);color:#31302e}.leap-gallery{padding:90px 11%;background:#e8e5de}.leap-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.leap-gallery-head h2{margin-bottom:0}.leap-gallery-head>p{max-width:390px;color:#68655f;font-size:14px}.leap-image{margin:0 0 26px;background:#d9d6d0;overflow:hidden}.leap-image img{display:block;width:100%;height:auto}.leap-image figcaption{padding:13px 15px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.1em;color:#6b6962}.leap-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.leap-gallery-grid .leap-image{margin:0}.leap-motion{padding:78px 11%;background:#1d1d1e;color:#f6f5f0}.leap-motion .leap-gallery-head{margin-bottom:34px}.leap-motion .leap-gallery-head>p{color:#c3c0ba}.leap-motion-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.leap-motion-card{margin:0;min-width:0}.leap-motion-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}.leap-motion-card figcaption{padding:13px 2px 0;display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:.09em;color:#c3c0ba}.leap-motion-source{margin:28px 0 0;font-size:12px;color:#c3c0ba}.leap-motion-source a{color:#f6f5f0}.leap-credit{background:var(--leap-ink);color:#f6f5f0}.leap-credit .leap-index{color:#b4b1a9}.leap-credit .leap-copy-block h2{color:#f6f5f0}.leap-credit .leap-copy-block h2 em{color:var(--leap)}.leap-credit .leap-copy-block>p:not(.eyebrow){color:#cbc8c0}.leap-credit .leap-facts{border-color:#55534f}.leap-credit .leap-facts div{border-color:#55534f}.leap-credit .leap-facts span{color:#aaa79f}.leap-credit .leap-facts strong{color:#f6f5f0}.leap-back{padding:26px 11% 52px}.leap-back .text-link{color:var(--leap)}
+    @media(max-width:850px){.leap-hero{padding:75px 8%;grid-template-columns:1fr;gap:12px}.leap-art{min-height:350px}.leap-disc{width:min(60vw,340px)}.leap-sun{width:min(32vw,180px)}.leap-section{padding:70px 8%;grid-template-columns:100px minmax(0,1.2fr) minmax(180px,.8fr);gap:25px}.leap-gallery,.leap-motion{padding:70px 8%}.leap-motion-grid{grid-template-columns:1fr}.leap-prompt{grid-column:2/4}}
+    @media(max-width:650px){.leap-hero{padding:58px 7% 75px}.leap-copy h1{font-size:clamp(58px,15vw,84px)}.leap-art{min-height:285px}.leap-disc{width:62vw;box-shadow:0 0 0 23px #ffffff08,0 0 0 49px #ffffff06}.leap-sun{width:32vw}.leap-hero-foot{left:7%;right:7%;font-size:7px}.leap-section{padding:58px 7%;grid-template-columns:1fr;gap:22px}.leap-facts{max-width:520px}.leap-prompt{grid-column:1}.leap-gallery,.leap-motion{padding:58px 7%}.leap-gallery-head{align-items:flex-start;flex-direction:column;gap:12px}.leap-gallery-grid,.leap-motion-grid{grid-template-columns:1fr}.leap-back{padding:23px 7% 40px}}
+    @media(prefers-reduced-motion:reduce){.leap-dot,.leap-sun{animation:none}}
+    .leap-art{min-height:460px}.leap-disc{width:min(36vw,410px);z-index:0;animation:leap-pulse 9s ease-in-out infinite alternate}.leap-hero-watch{position:relative;z-index:2;width:min(100%,500px);display:flex;justify-content:center}.leap-watch{width:min(100%,410px)}.leap-watch-face{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#f3f3f5;color:#111;transition:background-color .9s ease,color .9s ease}.leap-watch-face.is-night{background:#050506;color:#f5f5f5}.leap-watch-number{position:absolute;left:50%;top:50%;font:700 clamp(21px,4vw,38px)/1 var(--sans);letter-spacing:-.08em;opacity:.8;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--spin)) scale(var(--scale));will-change:transform,opacity}.leap-watch-number.is-current{font-size:clamp(24px,4.7vw,42px);font-weight:700;opacity:1}.leap-watch-period{text-align:center;padding-top:14px;font:9px var(--mono);letter-spacing:.16em;color:#aaa9a8;transition:color .9s ease}.leap-watch-period.is-night{color:#c3c2c7}.leap-art .leap-dot{display:none}.leap-watch-caption{position:absolute;z-index:4;top:3%;right:3%;font:9px var(--mono);letter-spacing:.13em;color:#d1cec6}.leap-copy .eyebrow{color:#d8d1c6}.leap-copy .eyebrow span:last-child{color:var(--leap)}
+    @media(max-width:850px){.leap-art{min-height:350px}.leap-hero-watch{width:min(100%,480px)}.leap-watch{width:min(100%,360px)}.leap-disc{width:min(68vw,390px)}}
+    @media(max-width:650px){.leap-art{min-height:285px}.leap-hero-watch{width:100%}.leap-watch{width:min(86vw,330px)}.leap-disc{width:72vw}.leap-watch-caption{top:0;right:0;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.leap-disc,.leap-watch-number{animation:none;transition:none}}
+  </style>
+</head>
+<body class="leap-page">
+  <header class="topbar" id="top">
+    <a class="wordmark" href="index.html" aria-label="Anqi Huang, home">Anqi Huang</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#projects" class="nav-section-active">Work</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV</a>
+      <a class="nav-contact" href="mailto:anqi.psd@gmail.com">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="leap-hero" aria-labelledby="leap-title">
+      <div class="leap-copy"><p class="eyebrow"><span class="eyebrow-line"></span> FINAL WATCH CONCEPT · AM / PM</p><h1 id="leap-title">The Bold<br><em>Leap.</em></h1><p class="leap-deck">The hour numerals rotate around the dial, then gather and disappear as time passes. A white face marks daytime; a black face marks night.</p><a class="text-link" href="#concept">Explore the concept <span aria-hidden="true">↓</span></a></div>
+      <div class="leap-art"><div class="leap-disc" aria-hidden="true"></div><div class="leap-hero-watch"><div class="leap-watch"><div class="leap-watch-face" id="leap-watch-face" role="img" aria-label="Daytime, 1 PM"><span class="leap-watch-number" data-hour="1">1</span><span class="leap-watch-number" data-hour="2">2</span><span class="leap-watch-number" data-hour="3">3</span><span class="leap-watch-number" data-hour="4">4</span><span class="leap-watch-number" data-hour="5">5</span><span class="leap-watch-number" data-hour="6">6</span><span class="leap-watch-number" data-hour="7">7</span><span class="leap-watch-number" data-hour="8">8</span><span class="leap-watch-number" data-hour="9">9</span><span class="leap-watch-number" data-hour="10">10</span><span class="leap-watch-number" data-hour="11">11</span><span class="leap-watch-number" data-hour="12">12</span></div><div class="leap-watch-period" id="leap-watch-period" aria-hidden="true">PM</div></div></div><span class="leap-watch-caption" aria-hidden="true">ANIMATED WATCH · AM → PM</span></div>
+      <div class="leap-hero-foot"><span>ANQI HUANG · MOK ZIJIE · CHANG ZIXIN</span><span>2020 · GROUP PROJECT</span></div>
+    </section>
+    <section class="leap-motion" aria-labelledby="motion-title">
+      <div class="leap-gallery-head"><div><p class="eyebrow">ORIGINAL MOTION STUDIES</p><h2 id="motion-title">The idea, <em>in motion.</em></h2></div><p>Watch the original animations: the rotating group, the time-based variations, and the final watch concept.</p></div>
+      <div class="leap-motion-grid">
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/AeCKiaSVxMa/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap animation: first motion study" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>01 · FIRST MOTION STUDY</span><span>ROTATING TIME</span></figcaption></figure>
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/FJEtPgsakWt/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap animation: five-person rotation concept" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>02 · THE GROUP OF FIVE</span><span>TAKING TURNS</span></figcaption></figure>
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/EvgwzV9SHN2/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap animation: colour and time variations" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>03 · VISUAL PERMUTATIONS</span><span>COLOUR · ROTATION · TIME</span></figcaption></figure>
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/MuTobDyVJA3/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap animation exploration" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>04 · MOTION EXPLORATION</span><span>TRAILS &amp; MOVEMENT</span></figcaption></figure>
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/EAhfF-br45f/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap animation: motion trails" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>05 · MOTION TRAILS</span><span>PASSING TIME</span></figcaption></figure>
+        <figure class="leap-motion-card"><iframe src="https://www-ccv.adobe.io/v1/player/ccv/VkJGbK63Tvv/embed?api_key=behance1&amp;bgcolor=%23191919" title="The Bold Leap final watch animation showing time diminishing" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe><figcaption><span>06 · FINAL WATCH</span><span>AM · PM · TIME REMAINING</span></figcaption></figure>
+      </div>
+      <p class="leap-motion-source">Original videos hosted by Behance / Adobe. <a href="https://www.behance.net/gallery/115163793/The-Bold-Leap" target="_blank" rel="noreferrer">Open the source project ↗</a></p>
+    </section>
+    <section class="leap-section" id="concept" aria-labelledby="concept-title">
+      <div class="leap-index"><span>01</span><span>THE CONCEPT</span></div>
+      <div class="leap-copy-block"><p class="eyebrow">A RULE, REFRAMED</p><h2 id="concept-title">Five seats.<br><em>One changing circle.</em></h2><p>During COVID-19, the five-person dining limit made us notice friends taking turns to join the same group. That small social choreography became a way to think about time: rather than a cycle that goes on forever, time could be shown as something that diminishes while people rotate through a shared moment.</p><p>We reduced the people to circles and explored how their movement, colour and time remaining could make the idea visible.</p></div>
+      <aside class="leap-facts" aria-label="Project details"><div><span>FORMAT</span><strong>Group concept project</strong></div><div><span>YEAR</span><strong>2020</strong></div><div><span>TEAM</span><strong>Huang Anqi · Mok Zijie · Chang Zixin</strong></div><div><span>SUPERVISOR</span><strong>STUCK · Donn Koh</strong></div></aside>
+      <blockquote class="leap-prompt">“The Bold Leap” grew from A + B = C: COVID gathering limits + the clock = a new way to see shared time.</blockquote>
+    </section>
+    <section class="leap-gallery" aria-labelledby="explorations-title">
+      <div class="leap-gallery-head"><div><p class="eyebrow">FROM OBSERVATION TO MOTION</p><h2 id="explorations-title">Explore the <em>leap.</em></h2></div><p>Rounds of visual experiments test how rotation, colour and a fading clock can communicate the passing of time.</p></div>
+      <figure class="leap-image"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/423cc7115163793.60490a7970464.png" alt="The Bold Leap project opening artwork from Behance" loading="lazy"><figcaption><span>PROJECT OPENING</span><span>THE BOLD LEAP · 2020</span></figcaption></figure>
+      <div class="leap-gallery-grid">
+        <figure class="leap-image"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/f8e2ea115163793.60490a796fe6f.png" alt="Context and visual exploration from The Bold Leap" loading="lazy"><figcaption><span>CONTEXT &amp; INSPIRATION</span><span>01</span></figcaption></figure>
+        <figure class="leap-image"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/af0f86115163793.60490a6d9ecae.jpg" alt="Early visual study for The Bold Leap" loading="lazy"><figcaption><span>EARLY STUDY</span><span>02</span></figcaption></figure>
+        <figure class="leap-image"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/55bf99115163793.60490a6d9e6fe.jpg" alt="Additional visual exploration from The Bold Leap" loading="lazy"><figcaption><span>MOTION EXPLORATION</span><span>03</span></figcaption></figure>
+        <figure class="leap-image"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/acd783115163793.6ab0d9316bca1.jpg" alt="The Bold Leap project visual from Behance" loading="lazy"><figcaption><span>FINAL PROJECT VISUAL</span><span>04</span></figcaption></figure>
+      </div>
+    </section>
+    <section class="leap-section leap-credit" aria-labelledby="reflection-title"><div class="leap-index"><span>02</span><span>REFLECTION</span></div><div class="leap-copy-block"><p class="eyebrow">A SIMPLE RULE, MADE VISIBLE</p><h2 id="reflection-title">Make the passing<br>of time <em>felt.</em></h2><p>Rather than treating the limit as a problem to solve, the team used it as a design prompt. Circular forms made the group easy to read; rotation expressed turns and movement; diminishing time gave each moment a clear, finite quality. The project’s later watch studies carried this metaphor into a familiar everyday object.</p><a class="text-link" href="https://www.behance.net/gallery/115163793/The-Bold-Leap" target="_blank" rel="noreferrer">See the full project on Behance ↗</a></div><aside class="leap-facts"><div><span>DESIGN METHOD</span><strong>Observation → metaphor → motion study</strong></div><div><span>VISUAL ELEMENTS</span><strong>Circles · rotation · colour · time</strong></div><div><span>MUSIC</span><strong>Apple Music copyright</strong></div></aside></section>
+    <div class="leap-back"><a class="text-link" href="index.html#projects">Back to selected works <span aria-hidden="true">↗</span></a></div>
+  </main>
+  <footer class="footer">
+    <a class="wordmark" href="index.html">Anqi Huang</a>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </footer>
+  <script>
+    (() => {
+      const face = document.querySelector("#leap-watch-face");
+      const period = document.querySelector("#leap-watch-period");
+      if (!face || !period) return;
+
+      const numerals = [...face.querySelectorAll("[data-hour]")];
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startedAt = performance.now();
+      const secondsPerHour = 4;
+      const startingHour = 13;
+      let lastAnnouncedHour = -1;
+
+      function draw(now) {
+        const elapsed = prefersReducedMotion ? 0 : (now - startedAt) / (secondsPerHour * 1000);
+        const totalHour = startingHour + elapsed;
+        const hourOfDay = totalHour % 24;
+        const hourNumber = Math.floor(hourOfDay) % 12 || 12;
+        const hourProgress = elapsed % 1;
+        const isDay = hourOfDay >= 6 && hourOfDay < 18;
+        const isPm = hourOfDay >= 12 && hourOfDay < 24;
+        const faceSize = face.clientWidth;
+
+        face.classList.toggle("is-night", !isDay);
+        period.classList.toggle("is-night", !isDay);
+        period.textContent = isPm ? "PM" : "AM";
+
+        numerals.forEach(numeral => {
+          const number = Number(numeral.dataset.hour);
+          const age = (hourNumber - number + 12) % 12;
+          const angle = age === 0
+            ? (hourNumber % 12) * 30 - 90 + hourProgress * 30
+            : number * 137.5 + elapsed * 16;
+          const radius = age === 0
+            ? faceSize * .36
+            : faceSize * Math.max(.07, .27 - age * .018);
+          const radians = angle * Math.PI / 180;
+          const opacity = age === 0 ? 1 : Math.max(0, .9 - age * .11);
+          const scale = age === 0 ? 1.08 : Math.max(.66, 1 - age * .03);
+
+          numeral.style.setProperty("--x", `${Math.cos(radians) * radius}px`);
+          numeral.style.setProperty("--y", `${Math.sin(radians) * radius}px`);
+          numeral.style.setProperty("--spin", `${angle + elapsed * 20}deg`);
+          numeral.style.setProperty("--scale", scale);
+          numeral.style.opacity = opacity;
+          numeral.classList.toggle("is-current", age === 0);
+        });
+
+        const wholeHour = Math.floor(totalHour);
+        if (wholeHour !== lastAnnouncedHour) {
+          const shownHour = Math.floor(hourOfDay) % 12 || 12;
+          face.setAttribute("aria-label", `${isDay ? "Daytime" : "Nighttime"}, ${shownHour} ${isPm ? "PM" : "AM"}`);
+          lastAnnouncedHour = wholeHour;
+        }
+
+        if (!prefersReducedMotion) window.requestAnimationFrame(draw);
+      }
+
+      window.requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

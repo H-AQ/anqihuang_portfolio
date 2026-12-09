@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A TU Delft systemic design case study on clinical work, digital mandates and the long-term resilience of Dutch healthcare.">
+  <title>Mandatory Technology in Healthcare | Anqi Huang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .health-page { --health-ink: var(--accent); }
+    .health-page .resilience-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; }
+    .health-page .resilience-hero-copy { max-width: 860px; }
+    .health-page .resilience-deck, .health-page .resilience-intro { max-width: 620px; }
+    .health-page .resilience-hero h1 { font-size: clamp(42px, 6vw, 82px); }
+    .health-page .resilience-hero h1 em { color: var(--health-ink); }
+    .health-page .resilience-copy p, .health-page .resilience-system-grid p { font-size: 15px; }
+    .health-page .health-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 18px 11%; border-bottom: 1px solid var(--line); }
+    .health-page .health-nav a { color: var(--health-ink); text-decoration: underline; text-underline-offset: 4px; }
+    .health-page blockquote { margin: 24px 0; padding-left: 18px; border-left: 3px solid var(--health-ink); font: 500 24px/1.35 var(--serif); color: var(--health-ink); }
+    .health-page .health-principles { background: #e9edf4; }
+    .health-page .health-figure { grid-column: 2; min-width: 0; margin: 0; }
+    .health-page .health-figure img { display: block; width: auto; max-width: 100%; max-height: 34rem; margin-inline: auto; }
+    .health-page .health-figure a { display: block; padding: 18px; background: #fff; border: 1px solid var(--line); }
+    .health-page .health-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+    .health-page .health-photos { grid-column: 2; min-width: 0; }
+    .health-page .health-photos .health-figure { grid-column: auto; }
+    .health-page .health-photos img { width: 100%; height: clamp(180px, 42vw, 430px); object-fit: contain; }
+    .health-page .health-photos .health-figure + .health-figure { margin-top: 20px; }
+    .health-page .health-photos .health-figure[hidden] { display: none; }
+    .health-page .health-photo-controls:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .health-page .health-photo-controls button { border: 1px solid var(--health-ink); padding: 8px 14px; color: var(--health-ink); background: transparent; font: inherit; cursor: pointer; }
+    .health-page .health-photo-controls button:hover { background: #e9edf4; }
+    @media (max-width: 760px) {
+      .health-page .health-figure, .health-page .health-photos { grid-column: 1 / -1; }
+    }
+    .health-page .health-methods article { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: start; min-width: 0; row-gap: 8px; }
+    .health-page .health-methods h3 { margin-bottom: 0; }
+    .health-page .health-method-figure { margin: 10px 0 0; }
+    .health-page .health-method-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .health-page .health-method-art { display: grid; align-content: center; gap: 8px; min-height: 225px; padding: 14px; background: #e9edf4; border: 1px solid var(--line); color: var(--health-ink); }
+    .health-page .health-method-art span { display: block; padding: 7px 9px; border-left: 2px solid #6f82a6; background: #fff; font-size: 13px; line-height: 1.35; }
+    .health-page .health-method-art .health-arrow { padding: 0; border: 0; background: transparent; text-align: center; }
+    .health-page a.health-method-art { place-items: center; background: #fff; }
+    .health-page .health-method-art img { display: block; width: auto; height: 195px; max-width: 100%; object-fit: contain; }
+    @media (max-width: 900px) { .health-page .health-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .health-page .health-methods { grid-template-columns: 1fr; } }
+    .health-page .health-principle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .health-page .health-principle-grid .health-method-art { min-height: 0; padding: 10px; }
+    .health-page .health-principle-grid .health-method-art img { width: 100%; height: auto; }
+    @media (max-width: 720px) { .health-page .health-principle-grid { grid-template-columns: 1fr; } }
+    .health-page a.health-method-photo img { width: 100%; object-fit: cover; object-position: 52% 50%; }
+    .health-page .findings-gallery img { height: clamp(240px, 52vw, 540px); }
+  </style>
+</head>
+<body class="resilience-page health-page">
+  <header class="topbar" id="top">
+    <a class="wordmark" href="index.html" aria-label="Anqi Huang, home">Anqi Huang</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#projects" class="nav-section-active">Work</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV</a>
+      <a class="nav-contact" href="mailto:anqi.psd@gmail.com">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="resilience-hero" aria-labelledby="health-title">
+      <div class="resilience-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>TU DELFT / SYSTEMIC DESIGN STUDIO 17 / 2026</p>
+        <h1 id="health-title">Mandatory Technology in <em>Healthcare</em></h1>
+        <p class="resilience-deck">How can mandated digital systems support clinical work and strengthen the long-term resilience of Dutch healthcare?</p>
+        <p class="resilience-intro">Our team mapped the Dutch healthcare system, interviewed stakeholders and developed a work-design proposal and a 10-year roadmap.</p>
+        <p><strong>Duration:</strong> 16 Weeks</p>
+        <a class="text-link" href="#context">Explore the research &darr;</a>
+      </div>
+    </section>
+
+    <nav class="health-nav" aria-label="Case study sections">
+      <a href="#context">Project context</a>
+      <a href="#contribution">My contribution</a>
+      <a href="#research">Research context</a>
+      <a href="#methods">Research methods</a>
+      <a href="#skills">Research skills</a>
+      <a href="#findings">Findings</a>
+      <a href="#principles">Design principles</a>
+      <a href="#proposal">Proposal and roadmap</a>
+      <a href="#report">Full report</a>
+    </nav>
+
+    <section class="resilience-section" id="context" aria-labelledby="context-title">
+      <p class="eyebrow">Project context</p>
+      <div class="resilience-copy">
+        <h2 id="context-title">Can people opt out when technology becomes mandatory?</h2>
+        <p>Our project began with a broader question about choice. When institutions require people to use a technology to work or access a service, what would make opting out possible in practice? We focused on healthcare in the Netherlands to explore that question.</p>
+        <p>As AI advances, the Dutch government's vision for digitalisation aims to ease pressure on the healthcare system. Our research surfaced several unintended consequences of mandatory digital workflows, including duplicate administrative work, fragmented workflows and constraints on professional judgement.</p>
+        <p>We examined the issue from the perspectives of clinicians, hospital staff, patients and government staff. Their accounts helped us trace who sets requirements, who carries the extra work and what alternatives could give people more choice while keeping care accessible.</p>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="contribution" aria-labelledby="contribution-title">
+      <p class="eyebrow">Project role</p>
+      <div class="resilience-copy">
+        <h2 id="contribution-title">My contribution</h2>
+      </div>
+      <div class="resilience-system-grid">
+        <article>
+          <h3>Policy research and interviews</h3>
+          <p>I traced the history of Dutch healthcare laws and policies and interviewed 11 people across the system, including 2 clinicians, 3 hospital staff members, 4 patients and 2 government staff members.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/policy-research-board.jpg" aria-label="Enlarge the policy research board">
+              <img src="assets/digitalisation-healthcare/policy-research-board.jpg" alt="Research board mapping Dutch healthcare digitalisation policies, stakeholders and barriers to opting out" loading="lazy">
+            </a>
+            <figcaption>Mapping Dutch digital healthcare policy, stakeholder roles and barriers to opting out.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Systems analysis and problem framing</h3>
+          <p>I synthesised the research into a causal-loop diagram to trace how fragmented digital systems, administrative burden and workforce pressure reinforce one another. This helped me frame the underlying problem around how mandated technology affects clinical work and autonomy.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/systems-analysis-sketch.jpg" aria-label="Open the systems analysis sketch at full size">
+              <img src="assets/digitalisation-healthcare/systems-analysis-sketch.jpg" alt="Hand-drawn map linking Dutch digitalisation policy, fragmented healthcare software and clinicians' documentation work" loading="lazy">
+            </a>
+            <figcaption>Early systems sketch tracing how policy, legacy software and data requirements shape clinical work.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Future scenarios and strategic roadmap</h3>
+          <p>I co-created future scenarios to explore how different digitalisation decisions could shape Dutch healthcare. I designed a 10-year strategic roadmap that identifies the key stakeholders and defines objectives for each stage.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/future-roadmap-pathway.jpg" aria-label="Open the future scenarios and roadmap diagram at full size">
+              <img src="assets/digitalisation-healthcare/future-roadmap-pathway.jpg" alt="Workshop diagram linking proposed interventions and their benefits to a future with less workforce pressure in healthcare" loading="lazy">
+            </a>
+            <figcaption>Mapping how proposed interventions could reduce pressure on the healthcare workforce.</figcaption>
+          </figure>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/futures-cone.jpg" aria-label="Enlarge the futures cone">
+              <img src="assets/digitalisation-healthcare/futures-cone.jpg" alt="Futures cone workshop board mapping healthcare trends, forecasts, assumptions and alternative futures" loading="lazy">
+            </a>
+            <figcaption>Using a futures cone to explore how different assumptions could change the outlook for Dutch healthcare.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="research" aria-labelledby="research-title">
+      <p class="eyebrow">Research</p>
+      <div class="resilience-copy">
+        <h2 id="research-title">Who decides, and who does the work?</h2>
+        <p>Digital systems can improve access to care and make information easier to share. Our interviews surfaced a practical tension. The organisations that define reporting requirements and workflows can differ from the clinicians and patients who live with those decisions.</p>
+        <p>We mapped stakeholders by their influence over digital decisions and their exposure to the consequences. Interviews across the system helped us identify recurring pressures in everyday work. We then used causal-loop mapping and two future scenarios to explore how those pressures could compound or be alleviated.</p>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="methods" aria-labelledby="methods-title">
+      <p class="eyebrow">Research methods</p>
+      <div class="resilience-copy">
+        <h2 id="methods-title">From stakeholder accounts to system dynamics</h2>
+      </div>
+      <div class="resilience-system-grid health-methods">
+        <article>
+          <h3>Historical and policy review</h3>
+          <p>Traced how digitalisation requirements and decision-making authority evolved in Dutch healthcare.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/policy-research-board.jpg" aria-label="Enlarge the policy research board">
+              <img src="assets/digitalisation-healthcare/policy-research-board.jpg" alt="Research board mapping Dutch healthcare digitalisation policies, stakeholders and barriers to opting out" loading="lazy">
+            </a>
+            <figcaption>Research notes on Dutch digital healthcare policy, stakeholder roles and barriers to opting out.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Stakeholder mapping</h3>
+          <p>Mapped actors by influence, proximity to clinical work and who experiences the consequences of digital decisions.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/stakeholder-map.png" aria-label="Open the stakeholder map at full size">
+              <img src="assets/digitalisation-healthcare/stakeholder-map.png" alt="Stakeholder map showing influence and relationships across Dutch healthcare digitalisation" loading="lazy">
+            </a>
+            <figcaption>Stakeholder map from the project report. Select to enlarge.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Stakeholder interviews</h3>
+          <p>Gathered perspectives across the healthcare system and synthesised recurring accounts of duplicate work, fragmented workflows and constraints on professional judgement.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/systems-analysis-sketch.jpg" aria-label="Enlarge the interview synthesis sketch">
+              <img src="assets/digitalisation-healthcare/systems-analysis-sketch.jpg" alt="Hand-drawn map linking digitalisation policy, fragmented healthcare software and clinicians' documentation work" loading="lazy">
+            </a>
+            <figcaption>Early synthesis sketch connecting interview themes about legacy software, clinical workflows and documentation.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Causal-loop mapping</h3>
+          <p>Modelled how fragmented infrastructure, administrative burden, workforce pressure and reduced autonomy can reinforce one another.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/reinforcing-loop.png" aria-label="Open the causal-loop diagram at full size">
+              <img src="assets/digitalisation-healthcare/reinforcing-loop.png" alt="Causal-loop diagram linking fragmented infrastructure, administrative burden, workforce pressure and clinician autonomy" loading="lazy">
+            </a>
+            <figcaption>Causal-loop diagram from the project report. Select to enlarge.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Future scenarios</h3>
+          <p>Compared two plausible trajectories to explore how digitalisation decisions could change the system's capacity to respond to pressure.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/futuring.png" aria-label="Open the Futuring diagram at full size">
+              <img src="assets/digitalisation-healthcare/futuring.png" alt="Concentric scenario map tracing Dutch healthcare from 2026 towards a more resilient digital healthcare system" loading="lazy">
+            </a>
+            <figcaption>Futuring diagram from the project report showing the resilience-led trajectory. Select to enlarge.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Concept testing</h3>
+          <p>Tested a <strong>provotype</strong> with RIGA. A provotype, short for provocative prototype, is a design artefact that makes an overlooked consequence tangible to challenge assumptions and spark discussion.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art health-method-photo" href="assets/digitalisation-healthcare/market-printed-receipt.jpg" aria-label="Open the concept testing photo at full size">
+              <img src="assets/digitalisation-healthcare/market-printed-receipt.jpg" alt="Participants hold up a long printed receipt beside the concept testing provotype" loading="lazy">
+            </a>
+            <figcaption>The provotype printed a receipt to make the cumulative clinical workload visible.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="skills" aria-labelledby="skills-title">
+      <p class="eyebrow">Research skills</p>
+      <div class="resilience-copy">
+        <h2 id="skills-title">Skills applied in the project</h2>
+      </div>
+      <div class="resilience-system-grid">
+        <article><h3>Qualitative interviewing and synthesis</h3><p>Compare accounts from different roles and identify recurring themes across everyday work.</p></article>
+        <article><h3>Stakeholder and power analysis</h3><p>Trace who sets requirements, who can change them and who absorbs the extra work.</p></article>
+        <article><h3>Systems modelling and foresight</h3><p>Make feedback loops explicit, identify leverage points and assess trade-offs across future scenarios.</p></article>
+        <article><h3>Design translation</h3><p>Turn findings into design principles, a facilitation proposal and a 10-year roadmap.</p></article>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="findings" aria-labelledby="findings-title">
+      <p class="eyebrow">Findings</p>
+      <div class="resilience-copy">
+        <h2 id="findings-title">The hidden work of keeping care running</h2>
+        <p>Interviewees described duplicate administration, fragmented workflows and growing constraints on clinical judgement. We used the term <em>shadow work</em> for the extra effort clinicians put in to keep care moving when digital workflows fall short.</p>
+        <blockquote>How might digitalisation build the capacity to keep delivering care under pressure?</blockquote>
+        <p>Our scenarios compared how these pressures might evolve under continued short-term efficiency targets and under an approach that gives clinicians more influence over digital decisions.</p>
+      </div>
+      <div class="resilience-system-grid">
+        <article><h3>Fragmented infrastructure</h3><p>Disconnected systems make it harder to share information and lead to repeated work.</p></article>
+        <article><h3>Workforce pressure</h3><p>Additional administration consumes clinical capacity as demand for care grows.</p></article>
+        <article><h3>Clinician autonomy</h3><p>Rigid workflows can limit how clinicians use their judgement and adapt care to patients.</p></article>
+      </div>
+      <div class="health-photos findings-gallery" data-gallery-item="Diagram" role="region" aria-label="Causal-loop diagrams">
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/reinforcing-loop.png" aria-label="Open the causal-loop diagram at full size"><img src="assets/digitalisation-healthcare/reinforcing-loop.png" alt="Causal-loop diagram linking fragmented infrastructure, administrative burden, workforce pressure and reduced clinician autonomy" loading="lazy"></a>
+          <figcaption>The team's causal-loop diagram shows how fragmented infrastructure and administrative work can reinforce workforce pressure and erode clinician autonomy.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/context-causal-loop.jpg" aria-label="Open the context causal-loop diagram at full size">
+            <img src="assets/digitalisation-healthcare/context-causal-loop.jpg" alt="Detailed causal-loop map connecting healthcare demand, digital infrastructure, administrative work and clinician autonomy" loading="lazy">
+          </a>
+          <figcaption>The broader system map shows how digitalisation decisions, coordination gaps and workforce pressure interact.</figcaption>
+        </figure>
+        <div class="health-photo-controls" hidden>
+          <button type="button" data-photo-step="-1">Previous diagram</button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-photo-step="1">Next diagram</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="resilience-section health-principles" id="principles" aria-labelledby="principles-title">
+      <p class="eyebrow">Design principles</p>
+      <div class="resilience-copy"><h2 id="principles-title">What should digital change protect?</h2></div>
+      <div class="resilience-system-grid health-principle-grid">
+        <article><h3>Design for Tensions &amp; Frictions</h3><p>The proposed friction ledger makes recurring workarounds visible and traces them to decisions by vendors, hospitals, insurers or policymakers.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/principle-tensions.png" aria-label="Enlarge diagram: Competing stakeholder priorities and friction points in healthcare digitalisation">
+              <img src="assets/digitalisation-healthcare/principle-tensions.png" alt="Competing stakeholder priorities and friction points in healthcare digitalisation" loading="lazy">
+            </a>
+          </figure>
+        </article>
+        <article><h3>Design for Mental Models</h3><p>The regional workshop asks decision-makers to weigh administrative burden and clinical capacity alongside efficiency when evaluating digital changes.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/principle-mental-models.png" aria-label="Enlarge diagram: Current efficiency-first assumptions compared with a resilience-led mental model">
+              <img src="assets/digitalisation-healthcare/principle-mental-models.png" alt="Current efficiency-first assumptions compared with a resilience-led mental model" loading="lazy">
+            </a>
+          </figure>
+        </article>
+        <article><h3>Design for Resilience</h3><p>The roadmap pairs support for self-management with continued access to professional care so the system can respond if formal demand rises again.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/principle-resilience.png" aria-label="Enlarge diagram: System pressures and the conditions that support resilience">
+              <img src="assets/digitalisation-healthcare/principle-resilience.png" alt="System pressures and the conditions that support resilience" loading="lazy">
+            </a>
+          </figure>
+        </article>
+        <article><h3>Design for Dignity</h3><p>The work-design proposal gives clinicians a role in validating workflow problems and prioritises changes that protect professional judgement and time with patients.</p>
+          <figure class="health-method-figure">
+            <a class="health-method-art" href="assets/digitalisation-healthcare/principle-dignity.png" aria-label="Enlarge diagram: How digital workflows can erode clinical agency and professional dignity">
+              <img src="assets/digitalisation-healthcare/principle-dignity.png" alt="How digital workflows can erode clinical agency and professional dignity" loading="lazy">
+            </a>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="proposal" aria-labelledby="proposal-title">
+      <p class="eyebrow">Proposal and roadmap</p>
+      <div class="resilience-copy">
+        <h2 id="proposal-title">Make hidden work visible in digital decisions</h2>
+        <p>The team proposed a regional facilitation framework for the Regionaal Integraal Gezondheidsakkoord (RIGA). Clinicians would record and validate friction points in a shared ledger. Hospital teams could then compare patterns, trace their sources and agree on who can act on them.</p>
+        <p>The proposed 10-year roadmap links that work to two other directions. One supports citizens and informal carers in managing minor health issues while keeping professional care accessible. The other explores portable credentials and administrative support to reduce repeated certification and justification work across a clinician's career.</p>
+        <p>The roadmap uses future scenarios to test trade-offs. For instance, if improved self-management lowers demand, cutting formal capacity too early could weaken the safety net that makes people comfortable managing minor issues themselves.</p>
+        <h3>Revealing the hidden cost of new features</h3>
+        <p>Alongside the 10-year roadmap, we built an interactive provotype. Visitors chose proposed features for Epic, the electronic health record system, from a board that showed the benefits each feature could offer patients, data analysts or hospital management.</p>
+        <p>At checkout, a printed receipt revealed the extra time doctors would spend entering data, reviewing information or responding to new requests. A feature could benefit one group while adding work for another. Across several features, those tasks can compound, adding pressure to doctors already experiencing burnout and leaving less time for patient care.</p>
+      </div>
+      <div class="health-photos" id="project-market-gallery" data-gallery-item="Photo" role="region" aria-label="Project Market photos">
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-change-package.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-change-package.jpg" alt="Selecting a change package on the provotype tablet." loading="lazy"></a>
+          <figcaption>Selecting a change package on the provotype tablet.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-exhibit.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-exhibit.jpg" alt="The Project Market exhibit with policy cards and the printed workload receipt." loading="lazy"></a>
+          <figcaption>The Project Market exhibit with policy cards and the printed workload receipt.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-checkout.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-checkout.jpg" alt="Trying the digital checkout provotype beside the receipt printer." loading="lazy"></a>
+          <figcaption>Trying the digital checkout provotype beside the receipt printer.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-visitors.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-visitors.jpg" alt="Visitors explore the policy cards at the Project Market." loading="lazy"></a>
+          <figcaption>Visitors explore the policy cards at the Project Market.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-printed-receipt.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-printed-receipt.jpg" alt="Participants examine the printed receipt showing the cumulative workload." loading="lazy"></a>
+          <figcaption>Participants examine the printed receipt showing the cumulative workload.</figcaption>
+        </figure>
+        <figure class="health-figure">
+          <a href="assets/digitalisation-healthcare/market-facilitation-booklet.jpg" aria-label="Open photo at full size"><img src="assets/digitalisation-healthcare/market-facilitation-booklet.jpg" alt="The facilitation booklet includes a power–interest matrix and a tug-of-war map." loading="lazy"></a>
+          <figcaption>The facilitation booklet includes a power–interest matrix and a tug-of-war map.</figcaption>
+        </figure>
+        <div class="health-photo-controls" hidden>
+          <button type="button" data-photo-step="-1">Previous photo</button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-photo-step="1">Next photo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="resilience-section" id="report" aria-labelledby="report-title">
+      <p class="eyebrow">Project documentation</p>
+      <div class="resilience-copy">
+        <h2 id="report-title">Full report</h2>
+        <p>Read the full Mandatory Technology in Healthcare report (PDF, 136 MB).</p>
+        <p><a class="text-link" href="Anqi%20Huang_%20Mandatory%20Technology_Report.pdf" target="_blank" rel="noopener">View report in a new tab &nearr;</a></p>
+        <p><a class="text-link" href="Anqi%20Huang_%20Mandatory%20Technology_Report.pdf" download>Download the PDF &darr;</a></p>
+      </div>
+    </section>
+
+    <section class="resilience-next" aria-label="Project links">
+      <a class="text-link" href="index.html#projects">Back to selected works <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="wordmark" href="index.html">Anqi Huang</a>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </footer>
+  <script>
+    document.querySelectorAll("[data-gallery-item]").forEach(gallery => {
+      const slides = [...gallery.querySelectorAll("figure")];
+      const controls = gallery.querySelector(".health-photo-controls");
+      const status = controls.querySelector("[role=status]");
+      let current = 0;
+
+      function showPhoto(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, position) => { slide.hidden = position !== current; });
+        status.textContent = `${gallery.dataset.galleryItem} ${current + 1} of ${slides.length}`;
+      }
+
+      controls.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => showPhoto(current + Number(button.dataset.photoStep)));
+      });
+      gallery.addEventListener("keydown", event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const focusWasOnPhoto = slides[current].contains(document.activeElement);
+        showPhoto(current + (event.key === "ArrowRight" ? 1 : -1));
+        if (focusWasOnPhoto) slides[current].querySelector("a").focus();
+      });
+      showPhoto(0);
+      controls.hidden = false;
+    });
+  </script>
+</body>
+</html>

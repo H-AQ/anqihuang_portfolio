@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reimagining Death | Interactive demo</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #2c2c34; background: #f7f5ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 2rem, 29rem); margin: 2rem auto; }
+  h1, .name { font-family: Georgia, serif; font-weight: normal; }
+  h1 { font-size: clamp(2rem, 7vw, 3rem); margin: 1rem 0 .4rem; }
+  p { line-height: 1.55; }
+  a { color: inherit; }
+  .phone { background: #d8d6e2; border-radius: 1.5rem; border: 1px solid #b1afbd; overflow: hidden; }
+  nav { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; }
+  button, select, textarea { font: inherit; }
+  button { cursor: pointer; min-height: 44px; padding: .55rem .8rem; color: inherit; background: #fff; border: 1px solid #777482; border-radius: .65rem; }
+  nav button { border: 0; border-radius: 0; padding: .45rem .2rem; font-size: .85rem; }
+  nav button[aria-pressed="true"], .primary { background: #352f46; color: white; }
+  :focus-visible { outline: 3px solid #614594; outline-offset: -3px; }
+  section { min-height: 29rem; padding: 1.25rem; }
+  #will { background: #fff; }
+  h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin: .25rem 0 1.5rem; }
+  h3 { margin: .4rem 0; }
+  label { display: block; }
+  select, textarea { width: 100%; margin-top: .35rem; padding: .65rem; background: #fff; color: inherit; border: 1px solid #777482; border-radius: .6rem; }
+  textarea { min-height: 6rem; resize: vertical; }
+  fieldset { margin: 1rem 0; padding: .65rem; border: 1px solid #aaa5b8; border-radius: .6rem; }
+  fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
+  .actions { display: flex; gap: .5rem; justify-content: space-between; align-items: center; margin-top: 1rem; }
+  .memory { min-height: 16rem; padding: 1.4rem; display: grid; align-content: end; border-radius: 1rem; background: linear-gradient(155deg,#d6c6d9,#efebe2 70%); }
+  .memory h3 { font: 1.9rem Georgia, serif; }
+  .memory p { margin: .4rem 0; }
+  .garden { height: 15rem; position: relative; margin-bottom: 1rem; background: radial-gradient(ellipse at 50% 85%,#c2bbd4 0 29%, transparent 30%); }
+  .flower { position: absolute; bottom: 20%; width: 44px; height: var(--height); left: var(--left); border: 0; background: none; padding: 0; }
+  .flower::before { content: ''; position: absolute; top: 16px; bottom: 0; left: 21px; width: 2px; background: #40815d; }
+  .flower::after { content: ''; position: absolute; width: 44px; height: 44px; top: 0; left: 0; border-radius: 50%; background: radial-gradient(circle,#9865df 0%,#d0a6df 30%,#eeebf3 58%,transparent 73%); }
+  .flower[aria-pressed="true"]::after { outline: 2px solid #513674; }
+  .name { text-align: center; font-size: 2.45rem; margin: 0; }
+  .dates { text-align: center; margin: 0 0 1rem; }
+  blockquote { margin: .8rem 0; padding: .7rem 1rem; background: #f5f2f9; border-radius: .7rem; overflow-wrap: anywhere; }
+  .note { font-size: .875rem; }
+  .entry { display: grid; gap: .75rem; }
+  .entry button { text-align: left; }
+  .memory { touch-action: pan-y; }
+  .year-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .arrival { display: grid; min-height: 23rem; align-content: center; gap: 1rem; text-align: center; }
+  .arrival p { font: 1.65rem/1.35 Georgia, serif; }
+  .contributions img { display: block; max-width: 100%; max-height: 18rem; border-radius: .7rem; margin-top: .75rem; }
+  .flower { animation: bloom .45s ease-out both; }
+  @keyframes bloom { from { opacity: 0; transform: scaleY(.65); transform-origin: bottom; } }
+  @media (prefers-reduced-motion: reduce) { .flower { animation: none; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a href="project-death.html">← Back to the case study</a>
+  <h1>Reimagining Death</h1>
+  <p class="note">Interactive thesis demo. Explore Sandra’s sample story. Changes stay in this tab until you reload.</p>
+  <div class="phone">
+    <nav aria-label="Demo screens">
+      <button type="button" data-screen="home" aria-controls="home" aria-pressed="true">Start</button>
+      <button type="button" data-screen="highlights" aria-controls="highlights" aria-pressed="false">Highlights</button>
+      <button type="button" data-screen="diary" aria-controls="diary" aria-pressed="false">Diary</button>
+      <button type="button" data-screen="memorial" aria-controls="memorial" aria-pressed="false">Memorial</button>
+    </nav>
+    <section id="home" aria-labelledby="home-title">
+      <h2 id="home-title">Sandra’s story</h2>
+      <div class="entry">
+        <button type="button" data-go="privacy">Privacy settings</button>
+        <button type="button" data-start="story">Jared’s story · Loving memories of Sandra</button>
+        <button type="button" data-start="funeral">Message · Sandra’s funeral invitation</button>
+        <button type="button" data-start="anniversary">Message · Remembering Sandra on her anniversary</button>
+      </div>
+    </section>
+    <section id="privacy" aria-labelledby="privacy-title" hidden>
+      <h2 id="privacy-title">Privacy</h2>
+      <button type="button" data-go="will">Digital Will →</button>
+    </section>
+    <section id="arrival" aria-labelledby="arrival-title" hidden>
+      <h2 id="arrival-title">Remembering Sandra</h2>
+      <div class="arrival">
+        <p id="arrival-copy"></p>
+        <button id="arrival-next" class="primary" type="button"></button>
+      </div>
+    </section>
+    <section id="will" aria-labelledby="will-title" hidden>
+      <h2 id="will-title">Digital Will</h2>
+      <form id="plan">
+        <label for="contact">Choose a legacy contact</label>
+        <select id="contact" required>
+          <option value="">Select a sample contact</option>
+          <option>Jared Sun</option>
+          <option>Janice Lim</option>
+          <option>Sam Goh</option>
+        </select>
+        <p id="consent">In this scenario, your legacy contact can ask to memorialise your account after you pass away.</p>
+        <button id="agree" type="button" class="primary">Agree and continue</button>
+        <div id="will-preferences" hidden>
+        <button id="edit-contact" type="button">Change legacy contact</button>
+        <fieldset>
+          <legend>What can close friends revisit?</legend>
+          <details>
+            <summary>Edit Close Friends</summary>
+            <label><input type="checkbox" name="friends" value="Jared Sun" checked> Jared Sun</label>
+            <label><input type="checkbox" name="friends" value="Janice Lim" checked> Janice Lim</label>
+            <label><input type="checkbox" name="friends" value="Sam Goh" checked> Sam Goh</label>
+          </details>
+          <label><input id="share-highlights" type="checkbox" checked> Highlights</label>
+          <label><input id="share-diary" type="checkbox" checked> Diary</label>
+        </fieldset>
+        <label for="audience">Who can visit the memorial?</label>
+        <select id="audience"><option>Everyone</option><option>Close friends</option></select>
+        <div class="actions"><button class="primary" type="submit">Save demo plan</button></div>
+        <p id="plan-status" role="status"></p>
+        <button id="preview" type="button" hidden>Preview as a close friend</button>
+        </div>
+      </form>
+    </section>
+    <section id="highlights" aria-labelledby="highlights-title" hidden>
+      <h2 id="highlights-title">Highlights</h2>
+      <p data-private hidden>Sandra kept these highlights private in this plan.</p>
+      <div data-collection>
+        <div class="year-list" aria-label="Highlight years"></div>
+        <article class="memory" aria-live="polite"><h3></h3><p></p><p></p></article>
+        <div class="actions"><button type="button" data-step="-1">← Earlier</button><button type="button" data-step="1">Later →</button></div>
+      </div>
+    </section>
+    <section id="highlight-detail" aria-labelledby="highlight-detail-title" hidden>
+      <h2 id="highlight-detail-title">Highlight</h2>
+      <article class="memory"><h3 id="highlight-name"></h3><p id="highlight-copy"></p></article>
+      <div class="actions">
+        <button type="button" data-go="highlights">← Highlights</button>
+        <button type="button" data-go="album">Contribute ＋</button>
+      </div>
+      <div id="contributions" class="contributions" aria-live="polite"></div>
+    </section>
+    <section id="album" aria-labelledby="album-title" hidden>
+      <h2 id="album-title">Album</h2>
+      <form id="album-form">
+        <label for="photo">Choose a photo for this highlight</label>
+        <input id="photo" type="file" accept="image/*" required>
+        <p class="note">The photo stays in this tab.</p>
+        <div class="actions">
+          <button type="button" data-go="highlight-detail">Cancel</button>
+          <button type="submit" class="primary">Add photo</button>
+        </div>
+      </form>
+    </section>
+    <section id="diary" aria-labelledby="diary-title" hidden>
+      <h2 id="diary-title">Diary</h2>
+      <div id="diary-intro" class="arrival">
+        <p>Today is 15 February</p>
+        <button id="open-diary" type="button">Revisit this day</button>
+      </div>
+      <p data-private hidden>Sandra kept this diary private in this plan.</p>
+      <div data-collection hidden>
+        <article class="memory" aria-live="polite"><h3></h3><p></p><p></p></article>
+        <div class="actions"><button type="button" data-step="-1">← Earlier</button><button type="button" data-step="1">Later →</button></div>
+      </div>
+      <p id="reflect" hidden><button type="button" data-go="reflection">Continue to reflection →</button></p>
+    </section>
+    <section id="reflection" aria-labelledby="reflection-title" hidden>
+      <h2 id="reflection-title">Remembered joy</h2>
+      <div class="arrival">
+        <p>If my parting left a void, fill it up with remembered joy.</p>
+        <button type="button" data-go="memorial">Visit Sandra’s memorial</button>
+      </div>
+    </section>
+    <section id="memorial" aria-labelledby="memorial-title" hidden>
+      <h2 id="memorial-title">Memorial</h2>
+      <p class="note" id="memorial-audience"></p>
+      <div class="garden" id="garden" aria-label="Tribute garden"></div>
+      <p class="name">Sandra</p>
+      <p class="dates">23 October 1995 – 14 July 2022</p>
+      <blockquote id="tribute" aria-live="polite" hidden></blockquote>
+      <button id="compose" type="button" aria-expanded="false" aria-controls="tribute-form">＋ Leave a tribute</button>
+      <form id="tribute-form" hidden>
+        <label for="message">Write a sample tribute</label>
+        <textarea id="message" maxlength="400" required></textarea>
+        <div class="actions"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Add to garden</button></div>
+      </form>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to try the interactive demo.</p></noscript>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const tabs = [...document.querySelectorAll('nav button')];
+  const screens = [...document.querySelectorAll('.phone > section')];
+  let plan = { highlights: true, diary: true, audience: 'Everyone', friends: [] };
+  let diaryOpened = false;
+  let diaryFinished = false;
+
+  function showScreen(id) {
+    screens.forEach(screen => { screen.hidden = screen.id !== id; });
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.screen === id));
+    const heading = get(id).querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => showScreen(tab.dataset.screen)));
+  document.querySelectorAll('[data-go]').forEach(button => {
+    button.addEventListener('click', () => showScreen(button.dataset.go));
+  });
+
+  const journeys = {
+    story: [
+      ['Loving memories of Sandra', 'Open Sandra’s remembrance page'],
+      ['It is perfectly okay to take your time to grieve.', 'Revisit her highlights', 'highlights']
+    ],
+    funeral: [
+      ['Jared has invited you to Sandra’s funeral.', 'Open Sandra’s remembrance page'],
+      ['It is perfectly okay to take your time to grieve.', 'Revisit her highlights', 'highlights']
+    ],
+    anniversary: [
+      ['See what Jared left on Sandra’s memorial on her anniversary.', 'Visit the memorial', 'memorial']
+    ]
+  };
+  let journey = [];
+  let journeyStep = 0;
+  function showArrival() {
+    const [copy, action] = journey[journeyStep];
+    get('arrival-copy').textContent = copy;
+    get('arrival-next').textContent = action;
+    showScreen('arrival');
+  }
+  document.querySelectorAll('[data-start]').forEach(button => {
+    button.addEventListener('click', () => {
+      journey = journeys[button.dataset.start];
+      journeyStep = 0;
+      showArrival();
+    });
+  });
+  get('arrival-next').addEventListener('click', () => {
+    const destination = journey[journeyStep][2];
+    if (destination) {
+      showScreen(destination);
+      return;
+    }
+    journeyStep++;
+    showArrival();
+  });
+
+  const contact = get('contact');
+  get('agree').addEventListener('click', () => {
+    if (!contact.reportValidity()) return;
+    get('will-preferences').hidden = false;
+    get('agree').hidden = true;
+    contact.disabled = true;
+    get('edit-contact').focus();
+  });
+  get('edit-contact').addEventListener('click', () => {
+    contact.disabled = false;
+    get('agree').hidden = false;
+    get('will-preferences').hidden = true;
+    contact.focus();
+  });
+
+  get('plan').addEventListener('submit', event => {
+    event.preventDefault();
+    plan = {
+      highlights: get('share-highlights').checked,
+      diary: get('share-diary').checked,
+      audience: get('audience').value,
+      friends: [...document.querySelectorAll('[name="friends"]:checked')].map(friend => friend.value)
+    };
+    updateAccess();
+    get('plan-status').textContent = 'Demo plan saved. ' + get('contact').value + ' is your legacy contact.';
+    get('preview').hidden = plan.friends.length === 0;
+    if (plan.friends.length) get('preview').textContent = 'Preview as ' + plan.friends[0];
+  });
+  get('preview').addEventListener('click', () => {
+    const screen = plan.highlights ? 'highlights' : plan.diary ? 'diary' : 'memorial';
+    showScreen(screen);
+
+  });
+
+  function updateAccess() {
+    for (const id of ['highlights', 'diary']) {
+      get(id).querySelector('[data-private]').hidden = plan[id];
+      get(id).querySelector('[data-collection]').hidden = !plan[id] || (id === 'diary' && !diaryOpened);
+    }
+    get('diary-intro').hidden = !plan.diary || diaryOpened;
+    get('reflect').hidden = !plan.diary || !diaryFinished;
+    get('memorial-audience').textContent = plan.audience === 'Everyone'
+      ? 'Open to everyone · Choose a flower to read a tribute.'
+      : 'Close friends only · You’re viewing as a close friend.';
+  }
+
+  get('open-diary').addEventListener('click', () => {
+    diaryOpened = true;
+    updateAccess();
+    const card = get('diary').querySelector('.memory');
+    card.tabIndex = -1;
+    card.focus();
+  });
+
+  let activeHighlight = 0;
+  const photos = new Map();
+  function showContributions() {
+    const list = get('contributions');
+    list.replaceChildren();
+    for (const url of photos.get(activeHighlight) ?? []) {
+      const photo = document.createElement('img');
+      photo.src = url;
+      photo.alt = 'Photo contributed to this highlight';
+      list.append(photo);
+    }
+  }
+  get('album-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const file = get('photo').files[0];
+    if (!file) return;
+    const entries = photos.get(activeHighlight) ?? [];
+    entries.push(URL.createObjectURL(file));
+    photos.set(activeHighlight, entries);
+    event.currentTarget.reset();
+    showContributions();
+    showScreen('highlight-detail');
+  });
+
+  const collections = {
+    highlights: [
+      ['2018', 'Graduation', 'Cheers to all the people I met along the way. It’s time for a new chapter.'],
+      ['2019', 'A weekend away', 'We packed too much and made plans for almost nothing. It was perfect.'],
+      ['2020', 'A kitchen milestone', 'The first dinner I cooked for everyone, with Mum on a video call.'],
+      ['2021', 'A visit with Grandpa', 'We took one more photo before leaving. I’m glad we did.']
+    ],
+    diary: [
+      ['2018', '15 February', 'We sat out on the water until the hills disappeared into the evening.'],
+      ['2019', '15 February', 'Bought the usual coffee and took the long way home.'],
+      ['2020', '15 February', 'Jared and I spent the afternoon trying to fix the old camera.'],
+      ['2021', '15 February', 'Went through old photos with Grandpa and heard a story I’d never heard before.'],
+      ['2022', '15 February', 'A quiet day. Called home and listened while dinner was being made.']
+    ]
+  };
+
+  for (const [id, entries] of Object.entries(collections)) {
+    const section = get(id);
+    const fields = [...section.querySelectorAll('.memory > *')];
+    const earlier = section.querySelector('[data-step="-1"]');
+    const later = section.querySelector('[data-step="1"]');
+    let index = 0;
+    if (id === 'highlights') {
+      const years = section.querySelector('.year-list');
+      entries.forEach(([year, title, copy], position) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = year;
+        button.addEventListener('click', () => {
+          activeHighlight = position;
+          get('highlight-name').textContent = year + ' · ' + title;
+          get('highlight-copy').textContent = copy;
+          showContributions();
+          showScreen('highlight-detail');
+        });
+        years.append(button);
+      });
+      const diary = document.createElement('button');
+      diary.type = 'button';
+      diary.textContent = 'Open diary →';
+      diary.addEventListener('click', () => showScreen('diary'));
+      section.append(diary);
+    }
+    function render() {
+      fields.forEach((field, position) => { field.textContent = entries[index][position]; });
+      earlier.disabled = index === 0;
+      later.disabled = index === entries.length - 1;
+      if (id === 'diary') {
+        diaryFinished = later.disabled;
+        updateAccess();
+      }
+    }
+    earlier.addEventListener('click', () => { index--; render(); if (earlier.disabled) later.focus(); });
+    later.addEventListener('click', () => { index++; render(); if (later.disabled) earlier.focus(); });
+    const card = section.querySelector('.memory');
+    let swipeStart = null;
+    card.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      swipeStart = event.clientX;
+      card.setPointerCapture(event.pointerId);
+    });
+    card.addEventListener('pointercancel', () => { swipeStart = null; });
+    card.addEventListener('pointerup', event => {
+      if (swipeStart === null) return;
+      const distance = event.clientX - swipeStart;
+      swipeStart = null;
+      if (Math.abs(distance) < 40) return;
+      index = Math.max(0, Math.min(entries.length - 1, index + (distance < 0 ? 1 : -1)));
+      render();
+    });
+    render();
+  }
+
+  const tributes = [
+    { author: 'Ken', message: 'Sandra, thank you for being part of my life. We miss you.' },
+    { author: 'Jared', message: 'I’ll remember all the adventures we went on together.' },
+    { author: 'Janice', message: 'I still think of you when the first flowers come out.' }
+  ];
+  const flowers = [];
+  function readTribute(index) {
+    flowers.forEach((flower, position) => flower.setAttribute('aria-pressed', index === position));
+    const { author, message } = tributes[index];
+    get('tribute').textContent = author + ' — ' + message;
+    get('tribute').hidden = false;
+  }
+
+  function plantFlower(tribute, index) {
+    const flower = document.createElement('button');
+    flower.type = 'button';
+    flower.className = 'flower';
+    flower.setAttribute('aria-label', 'Read tribute ' + (index + 1) + ' by ' + tribute.author);
+    flower.setAttribute('aria-pressed', 'false');
+    flower.style.setProperty('--left', (5 + (index * 27) % 80) + '%');
+    flower.style.setProperty('--height', (70 + (index * 37) % 115) + 'px');
+    flower.addEventListener('click', () => readTribute(index));
+    flowers.push(flower);
+    get('garden').append(flower);
+  }
+
+  function showComposer(open) {
+    get('tribute-form').hidden = !open;
+    get('compose').setAttribute('aria-expanded', open);
+    (open ? get('message') : get('compose')).focus();
+  }
+
+  get('compose').addEventListener('click', () => showComposer(get('tribute-form').hidden));
+  get('cancel').addEventListener('click', () => showComposer(false));
+  get('message').addEventListener('input', () => get('message').setCustomValidity(''));
+  get('tribute-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = get('message');
+    const message = input.value.trim();
+    if (!message) {
+      input.setCustomValidity('Enter a tribute before adding it to the garden.');
+      input.reportValidity();
+      return;
+    }
+    const tribute = { author: 'You', message };
+    const index = tributes.push(tribute) - 1;
+    plantFlower(tribute, index);
+    readTribute(index);
+    event.currentTarget.reset();
+    showComposer(false);
+    flowers[index].focus();
+  });
+
+  tributes.forEach(plantFlower);
+  updateAccess();
+</script>
+</body>
+</html>

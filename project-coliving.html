@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="Defining a phased minimum viable product for CTYS, a coliving application by Frasers Hospitality.">
+  <title>CTYS Coliving App — Anqi Huang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .coliving-page{--cl-ink:#263d35;--cl-soft:#edf0e7;--cl-yellow:var(--highlight)}.coliving-hero{position:relative;min-height:610px;padding:105px 10% 85px;background:#dfe9df;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:7%;overflow:hidden}.coliving-hero-copy{position:relative;z-index:1}.coliving-hero h1{font:500 clamp(54px,7vw,94px)/.98 var(--serif);letter-spacing:-.055em;color:var(--cl-ink);margin:26px 0}.coliving-hero h1 em{color:var(--accent)}.coliving-deck{font-size:20px;max-width:500px;line-height:1.6;color:#4f6258}.coliving-art{min-height:385px;position:relative;display:grid;place-items:center}.coliving-orbit{position:absolute;border:1px solid #9cad9d;border-radius:50%;width:340px;height:340px}.coliving-orbit:nth-child(2){width:270px;height:270px;border-style:dashed}.coliving-orbit:nth-child(3){width:195px;height:195px}.coliving-phone{position:relative;z-index:1;width:206px;min-height:330px;background:#fbfaf6;border:7px solid #34463d;border-radius:28px;padding:25px 17px;box-shadow:0 25px 55px #304b3b2b;transform:rotate(5deg)}.phone-notch{height:5px;width:50px;border-radius:5px;background:#34463d;margin:-15px auto 23px}.phone-label{font:9px var(--mono);letter-spacing:.1em;color:#819086}.phone-title{font:500 24px/1.05 var(--serif);margin:8px 0 18px;color:var(--cl-ink)}.phone-panel{border-radius:11px;background:#eef0e9;padding:12px;margin:9px 0;font-size:10px;color:#51645a}.phone-panel strong{display:block;color:#30463b;margin-bottom:4px}.phone-key{height:54px;border-radius:12px;background:#e8c85e;margin:13px 0;display:grid;place-items:center;color:#394b3e;font:10px var(--mono);letter-spacing:.07em}.coliving-art-note{position:absolute;font:9px var(--mono);letter-spacing:.12em;color:#53685b}.coliving-art-note.one{top:12%;right:5%}.coliving-art-note.two{bottom:11%;left:0}.coliving-hero-foot{position:absolute;left:10%;right:10%;bottom:26px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.09em;color:#607368}.cl-section{padding:90px 10%;display:grid;grid-template-columns:130px minmax(0,1fr) minmax(200px,.55fr);gap:38px;align-items:start}.cl-index{display:flex;gap:12px;font:10px var(--mono);letter-spacing:.09em;color:#77867b}.cl-main h2{font:500 clamp(38px,4.6vw,60px)/1.04 var(--serif);letter-spacing:-.04em;color:var(--cl-ink);margin:0 0 24px}.cl-main h2 em{color:#839584}.cl-main>p:not(.eyebrow){line-height:1.8;color:#5a685f;max-width:690px}.cl-facts{border-top:1px solid #ccd2c9}.cl-facts div{padding:15px 0;border-bottom:1px solid #ccd2c9}.cl-facts span{display:block;font:9px var(--mono);letter-spacing:.1em;color:#879188;margin-bottom:5px}.cl-facts strong{font-size:13px;font-weight:600;color:#3e5146}.cl-workshop{background:#f0efe8}.cl-cards{grid-column:2/4;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cl-card{padding:23px;background:#faf9f4;min-height:188px;border:1px solid #e3e3da}.cl-card>span{font:10px var(--mono);color:#9b8a52}.cl-card h3{font:500 22px var(--serif);color:var(--cl-ink);margin:21px 0 9px}.cl-card p{font-size:13px;line-height:1.65;color:#647067;margin:0}.cl-mvp{background:#263d35;color:#f5f2e9}.cl-mvp .cl-index{color:#c3d0c4}.cl-mvp .cl-main h2{color:#f5f2e9}.cl-mvp .cl-main h2 em{color:#d8bc62}.cl-mvp .cl-main>p:not(.eyebrow){color:#c5d0c8}.cl-mvp-grid{grid-column:2/4;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cl-feature{padding:21px;border-top:1px solid #708076;background:#30483e}.cl-feature span{font:9px var(--mono);letter-spacing:.1em;color:#e3c765}.cl-feature h3{font:500 21px var(--serif);margin:11px 0;color:#f5f2e9}.cl-feature p{font-size:12px;line-height:1.6;color:#c5d0c8;margin:0}.cl-roadmap{grid-column:2/4;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#d7ddd4}.cl-phase{background:#f8f7f1;padding:20px}.cl-phase span{font:9px var(--mono);letter-spacing:.09em;color:#78877b}.cl-phase h3{font:500 19px var(--serif);margin:10px 0;color:var(--cl-ink)}.cl-phase p{font-size:12px;line-height:1.6;color:#647067}.cl-role{background:#e7ece4}.cl-role .cl-main{grid-column:2/4;max-width:790px}.cl-back{display:inline-block;margin-top:18px;color:#4d6355}
+    .cl-segments{background:#faf9f4}.cl-segment-grid{grid-column:2/4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.cl-segment{margin:0;text-align:center}.cl-segment-photo{display:block;width:94px;height:94px;margin:0 auto 13px;border:5px solid white;border-radius:50%;background-image:url('assets/coliving-target-segments.png');background-repeat:no-repeat;background-size:1304px 766px;box-shadow:0 4px 15px #263d3515}.cl-segment:nth-child(1) .cl-segment-photo{background-position:-99px -146px}.cl-segment:nth-child(2) .cl-segment-photo{background-position:-355px -144px}.cl-segment:nth-child(3) .cl-segment-photo{background-position:-627px -145px}.cl-segment:nth-child(4) .cl-segment-photo{background-position:-896px -145px}.cl-segment:nth-child(5) .cl-segment-photo{background-position:-1110px -145px}.cl-segment figcaption{font-size:12px;line-height:1.45;color:#526259}.cl-segment figcaption strong{display:block;color:var(--cl-ink);font-weight:600}.cl-photo{grid-column:2/4;margin:0;position:relative}.cl-photo img{width:100%;height:auto;max-height:520px;display:block;object-fit:cover;object-position:center 55%}.cl-photo figcaption{display:flex;justify-content:space-between;gap:20px;padding:12px 0 0;color:#6b786e;font:10px var(--mono);letter-spacing:.04em}
+    @media(max-width:850px){.coliving-hero{padding:75px 8%;grid-template-columns:1fr;gap:0}.coliving-art{min-height:360px}.cl-section{padding:70px 8%;grid-template-columns:1fr;gap:25px}.cl-cards,.cl-segment-grid,.cl-mvp-grid,.cl-roadmap,.cl-photo{grid-column:1}.cl-role .cl-main{grid-column:1}}
+    @media(max-width:600px){.coliving-hero{padding:58px 7% 75px}.coliving-art{min-height:320px}.coliving-orbit{width:290px;height:290px}.coliving-orbit:nth-child(2){width:230px;height:230px}.coliving-orbit:nth-child(3){width:170px;height:170px}.coliving-hero-foot{left:7%;right:7%;font-size:7px}.cl-section{padding:58px 7%}.cl-cards,.cl-mvp-grid,.cl-roadmap{grid-template-columns:1fr}.cl-segment-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.cl-card{min-height:0}.cl-photo figcaption{flex-direction:column;gap:4px}}
+  </style>
+</head>
+<body class="coliving-page">
+  <header class="topbar" id="top">
+    <a class="wordmark" href="index.html" aria-label="Anqi Huang, home">Anqi Huang</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#projects" class="nav-section-active">Work</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV</a>
+      <a class="nav-contact" href="mailto:anqi.psd@gmail.com">Get in touch <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="coliving-hero" aria-labelledby="coliving-title">
+      <div class="coliving-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PRODUCT STRATEGY · MVP DEFINITION</p>
+        <h1 id="coliving-title">A better way<br>to <em>live together.</em></h1>
+        <p class="coliving-deck">Defining the first release of CTYS: a coliving app that makes everyday stays easier and gives residents reasons to keep coming back.</p>
+        <a class="text-link" href="#mvp">Explore the MVP <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="coliving-art" role="img" aria-label="A concept of the CTYS coliving app, showing stay details, a digital key and community services">
+        <div class="coliving-orbit"></div><div class="coliving-orbit"></div><div class="coliving-orbit"></div>
+        <div class="coliving-phone"><div class="phone-notch"></div><span class="phone-label">YOUR CTYS STAY</span><div class="phone-title">Welcome<br>home.</div><div class="phone-panel"><strong>Room 08-12</strong>Check-in complete · 3:00 PM</div><div class="phone-key">◉ &nbsp; DIGITAL KEY</div><div class="phone-panel"><strong>Tonight at CTYS</strong>Community supper · 7:00 PM</div></div>
+        <span class="coliving-art-note one">A HOME, CONNECTED</span><span class="coliving-art-note two">CONCEPT VISUAL · MVP FEATURES</span>
+      </div>
+      <div class="coliving-hero-foot"><span>ANQI HUANG · PRODUCT STRATEGY &amp; SERVICE DESIGN</span><span>FRASERS HOSPITALITY · 2021–22</span></div>
+    </section>
+    <section class="cl-section" aria-labelledby="challenge-title">
+      <div class="cl-index"><span>01</span><span>THE CHALLENGE</span></div>
+      <div class="cl-main"><p class="eyebrow">A NEW PRODUCT LINE</p><h2 id="challenge-title">Make self-service<br>feel like <em>belonging.</em></h2><p>Frasers Hospitality was exploring CTYS, a new coliving concept and product line. The app needed to support a leaner property operation through self check-in, while offering enough everyday value for residents to choose it and return to it.</p><p>The challenge was to clarify the concept, its audience and community model, then turn that direction into a practical first release and a roadmap for what could follow.</p></div>
+      <aside class="cl-facts" aria-label="Project details"><div><span>CLIENT</span><strong>Frasers Hospitality</strong></div><div><span>PROJECT</span><strong>Corporate project</strong></div><div><span>TIMEFRAME</span><strong>September 2021 – February 2022</strong></div><div><span>FOCUS</span><strong>Product strategy · MVP · Wireframes</strong></div></aside>
+    </section>
+    <section class="cl-section cl-segments" aria-labelledby="segments-title">
+      <div class="cl-index"><span>01A</span><span>WHO IT SERVES</span></div>
+      <div class="cl-main"><p class="eyebrow">LIFESTYLES IN VIEW</p><h2 id="segments-title">Different stays.<br>Different <em>needs.</em></h2><p>The workshop explored potential resident segments and the reasons each might choose CTYS. These profile photos are shown as they appeared in the research board; they are illustrative personas, not identified project participants.</p></div>
+      <div class="cl-segment-grid" aria-label="Illustrative resident profiles explored in the workshop">
+        <figure class="cl-segment"><span class="cl-segment-photo" role="img" aria-label="Illustrative portrait for a post-graduate resident"></span><figcaption><strong>Post-graduates</strong>Non-local</figcaption></figure>
+        <figure class="cl-segment"><span class="cl-segment-photo" role="img" aria-label="Illustrative portrait for a single expatriate resident"></span><figcaption><strong>Single</strong>Expatriate</figcaption></figure>
+        <figure class="cl-segment"><span class="cl-segment-photo" role="img" aria-label="Illustrative portrait for an expatriate couple"></span><figcaption><strong>Couples</strong>Expatriate</figcaption></figure>
+        <figure class="cl-segment"><span class="cl-segment-photo" role="img" aria-label="Illustrative portrait for a local couple"></span><figcaption><strong>Couples</strong>Local</figcaption></figure>
+        <figure class="cl-segment"><span class="cl-segment-photo" role="img" aria-label="Illustrative portrait for a long-stay visitor"></span><figcaption><strong>Long-stay visitors</strong>Extended stays</figcaption></figure>
+      </div>
+    </section>
+    <section class="cl-section cl-workshop" aria-labelledby="approach-title">
+      <div class="cl-index"><span>02</span><span>THE APPROACH</span></div>
+      <div class="cl-main"><p class="eyebrow">RESEARCH INTO ALIGNMENT</p><h2 id="approach-title">Give the team<br>a shared <em>direction.</em></h2><p>Competitor research showed that coliving in Singapore was commonly spread across condominium properties, while Figment offered a distinct shophouse-based model. This set the context for a facilitated workshop to align the team on the opportunity and the app’s role within it.</p></div>
+      <div class="cl-cards">
+        <article class="cl-card"><span>01 / CONCEPT</span><h3>Define CTYS</h3><p>Clarify positioning, target segments and operating model for the coliving concept.</p></article>
+        <article class="cl-card"><span>02 / COMMUNITY</span><h3>Find resident value</h3><p>Explore community models and services that fit residents’ lifestyles and give them a reason to engage.</p></article>
+        <article class="cl-card"><span>03 / PRODUCT</span><h3>Set the first release</h3><p>Align on app functions, separate essential hygiene features from differentiators, and map a phased roadmap.</p></article>
+      </div>
+      <figure class="cl-photo"><img src="assets/coliving-workshop.png" alt="The project team collaborating around a screen displaying the coliving app roadmap" loading="lazy"><figcaption><span>Coliving app workshop</span><span>Team discussion · roadmap and feature planning</span></figcaption></figure>
+    </section>
+    <section class="cl-section cl-mvp" id="mvp" aria-labelledby="mvp-title">
+      <div class="cl-index"><span>03</span><span>THE MVP</span></div>
+      <div class="cl-main"><p class="eyebrow">A USEFUL FIRST RELEASE</p><h2 id="mvp-title">The stay, made<br><em>simpler.</em></h2><p>The workshop outcome grouped the MVP around the resident journey: manage an account and check in, access room details and a digital key, then discover and pay for useful services and community experiences.</p></div>
+      <div class="cl-mvp-grid">
+        <article class="cl-feature"><span>01 · ARRIVE</span><h3>My account</h3><p>Self check-in, with a smoother start to each stay.</p></article>
+        <article class="cl-feature"><span>02 · STAY</span><h3>Room</h3><p>Booking details and a digital key in one place.</p></article>
+        <article class="cl-feature"><span>03 · CONNECT</span><h3>Community events</h3><p>Browse upcoming and registered events; register and pay in app.</p></article>
+        <article class="cl-feature"><span>04 · BENEFIT</span><h3>Community deals</h3><p>Partnership deals and a resident e-card.</p></article>
+        <article class="cl-feature"><span>05 · KEEP INFORMED</span><h3>Community news</h3><p>Property announcements and broadcast updates.</p></article>
+        <article class="cl-feature"><span>06 · GET THINGS DONE</span><h3>Facilities &amp; services</h3><p>Check availability, book amenities and services, and pay in app.</p></article>
+      </div>
+    </section>
+    <section class="cl-section" aria-labelledby="roadmap-title">
+      <div class="cl-index"><span>04</span><span>THE ROADMAP</span></div>
+      <div class="cl-main"><p class="eyebrow">PHASED DELIVERY</p><h2 id="roadmap-title">Start with essentials.<br>Grow with <em>residents.</em></h2><p>The brief calls for a phased rollout, balancing operational hygiene with features that help make the concept distinctive. These phases express that progression at a high level; the source material does not specify release dates or a later feature backlog.</p></div>
+      <div class="cl-roadmap"><article class="cl-phase"><span>FOUNDATION</span><h3>Arrive with ease</h3><p>Account, self check-in, booking details and digital key establish the core stay journey.</p></article><article class="cl-phase"><span>ADD EVERYDAY VALUE</span><h3>Access the property</h3><p>Availability, reservations and payment for facilities and services support daily needs.</p></article><article class="cl-phase"><span>BUILD COMMUNITY</span><h3>Connect and discover</h3><p>Events, resident deals, e-card and news extend the app beyond the room.</p></article></div>
+    </section>
+    <section class="cl-section cl-role" aria-labelledby="role-title">
+      <div class="cl-index"><span>05</span><span>MY CONTRIBUTION</span></div>
+      <div class="cl-main"><p class="eyebrow">STRATEGY · FACILITATION · PROTOTYPING</p><h2 id="role-title">From open questions<br>to a <em>product plan.</em></h2><p>I supported the team in shaping the project approach and defining the product’s value and required app features. I facilitated alignment on the MVP and product roadmap, and designed and prototyped wireframes for location bidding.</p><p>The project connected concept strategy to delivery: making the first version concrete while giving the team a basis for evolving the service.</p><a class="text-link cl-back" href="index.html#projects">Back to selected works <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="wordmark" href="index.html">Anqi Huang</a>
+    <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </footer>
+</body>
+</html>
