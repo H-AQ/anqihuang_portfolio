@@ -180,19 +180,17 @@ const portfolio = {
       color: "#F1C436"
     },
     {
-      title: "AI-Human Red-Blue Team in Early Innovation",
-      image: "assets/ai-human-team-hero.png",
-      imageAlt: "A blue human icon connected to two red AI blocks, representing a human–AI team",
+      title: "AI as a Competitor in Business Wargaming",
       type: "projects",
       group: "masters",
       layout: "wide",
       displayOrder: 1,
       year: "In progress",
-      summary: "My TU Delft thesis examines how AI critique helps designers test early product assumptions while retaining decision authority.",
+      summary: "My TU Delft MSc thesis explores how designers reconsider early product decisions after an AI rival makes a move in a business wargame.",
       tags: ["Human–AI collaboration", "Strategic design", "Product development"],
       link: "project-masters-thesis.html",
       linkLabel: "Explore the thesis",
-      mark: "Red / Blue",
+      mark: "AI",
       color: "#e9edf4"
     },
     {

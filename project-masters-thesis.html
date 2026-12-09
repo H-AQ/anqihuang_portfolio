@@ -3,49 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Anqi Huang's TU Delft MSc thesis on structured AI critique and human judgement in early product development.">
-  <title>AI-Human Red-Blue Team in Early Innovation | Anqi Huang</title>
+  <meta name="description" content="Anqi Huang's TU Delft MSc thesis on AI competitors in business wargaming in early product development.">
+  <title>AI as a Competitor in Business Wargaming | Anqi Huang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .thesis-roles { margin: 0; padding: 28px; background: #e9edf4; }
-    .thesis-roles dt { font-weight: 700; }
-    .thesis-role-label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .thesis-role-label .thesis-context-shape { width: 18px; height: 18px; }
-    .thesis-roles dd { margin: 4px 0 18px; color: #475550; }
-    .thesis-roles dd:last-child { margin-bottom: 0; }
-    .thesis-workflow { padding-inline-start: 1.4em; }
-    .thesis-workflow li { margin-bottom: 12px; }
-    .thesis-page .resilience-hero h1 { font-size: clamp(42px, 5.2vw, 78px); }
-    .thesis-diagram { grid-column: 2; margin: 0; }
-    .thesis-diagram ol { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
-    .thesis-diagram li { position: relative; }
-    .thesis-diagram li + li::before { content: "↓"; position: absolute; top: -21px; left: 50%; transform: translateX(-50%); }
-    .thesis-diagram-stage { padding: 12px 16px; border: 1px solid var(--line); background: transparent; }
-    .thesis-diagram-stage > span { display: block; color: #475550; font-size: 14px; }
-    .thesis-diagram-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .thesis-diagram-red { background: #f7e9e5; }
-    .thesis-diagram-blue { background: #e9edf4; }
-    .thesis-diagram figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; }
-    .thesis-context-row { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .thesis-context-row article { min-width: 0; }
-    .thesis-context-row h3 { margin: 0 0 8px; font-size: 15px; }
-    .thesis-context-row p { margin: 10px 0 0; color: #475550; font-size: 14px; }
-    .thesis-context-flow { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1vw, 14px); min-height: 85px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: transparent; }
-    .thesis-context-shape { display: block; flex: 0 0 auto; width: 14px; height: 14px; background: #ff0808; }
-    .thesis-context-human { background: #1313ff; border-radius: 3px; }
-    .thesis-context-internal { border-radius: 34%; }
-    .thesis-context-pair { display: flex; gap: 2px; }
-    .thesis-context-stack { flex-direction: column; }
-    @media (max-width: 750px) { .thesis-context-row { grid-column: 1; } }
-    @media (max-width: 580px) { .thesis-context-row { grid-template-columns: 1fr; } }
-    @media (max-width: 750px) { .thesis-diagram { grid-column: 1; } }
-    @media (max-width: 420px) { .thesis-diagram-branches { grid-template-columns: 1fr; } }
+    .wargame-page .resilience-hero { grid-template-columns: minmax(0, 900px); min-height: auto; }
+    .wargame-page .resilience-hero h1 { font-size: clamp(42px, 6.5vw, 88px); }
+    .wargame-page .resilience-deck { max-width: none; }
+    .wargame-page .resilience-intro { max-width: 640px; margin: 0; }
+    .wargame-status { display: inline-block; padding: 5px 9px; margin-bottom: 16px; background: #f3e8b6; font: 11px var(--mono); }
+    .wargame-flow { display: grid; gap: 24px; padding: 0; margin: 24px 0 0; list-style: none; }
+    .wargame-flow li { position: relative; padding: 16px 20px; border-inline-start: 4px solid var(--role); background: var(--role-bg); }
+    .wargame-flow li + li::before { content: "\2193"; position: absolute; top: -24px; left: 20px; color: var(--muted); }
+    .wargame-flow .designer { --role: #3d54a0; --role-bg: #e9edf8; }
+    .wargame-flow .rival { --role: #943d31; --role-bg: #f7e9e5; }
+    .wargame-flow .researcher { --role: #3b6652; --role-bg: #e7efe8; }
+    .wargame-role { color: var(--role); font: 12px/1.5 var(--mono); }
+    .wargame-flow h3 { margin: 6px 0 4px; font-size: 17px; }
+    .wargame-page .wargame-flow p { margin: 0; }
+    .wargame-scenario { margin-top: 36px; padding: 20px 24px; border: 1px solid var(--line); }
+    .wargame-scenario h3 { margin: 0; font: 500 24px var(--serif); }
+    .wargame-scenario p:last-child { margin-bottom: 0; }
+    .wargame-page .wargame-question { font-size: clamp(30px, 4vw, 54px); }
+    .wargame-page .wargame-compact { padding-block: 36px; }
+    .wargame-compact .eyebrow, .wargame-compact p { margin: 0; }
+    .wargame-compact a { color: var(--ink); }
   </style>
 </head>
-<body class="resilience-page thesis-page">
+<body class="resilience-page wargame-page">
   <header class="topbar" id="top">
     <a class="wordmark" href="index.html" aria-label="Anqi Huang, home">Anqi Huang</a>
     <nav aria-label="Main navigation">
@@ -59,128 +47,74 @@
   <main>
     <section class="resilience-hero" aria-labelledby="thesis-title">
       <div class="resilience-hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span>TU DELFT / MSc STRATEGIC PRODUCT DESIGN / IN PROGRESS</p>
-        <h1 id="thesis-title">AI-Human Red-Blue Team in Early Innovation</h1>
-        <p class="resilience-deck">How can AI help strategic designers challenge assumptions in unfamiliar domains while keeping decisions in their hands?</p>
-        <a class="text-link" href="#study">Explore the research method</a>
-      </div>
-      <dl class="thesis-roles">
-        <dt class="thesis-role-label"><span class="thesis-context-shape thesis-context-internal" aria-hidden="true"></span>Internal AI red team</dt>
-        <dd>Challenges assumptions using the brief, organisational capabilities, and constraints.</dd>
-        <dt class="thesis-role-label"><span class="thesis-context-shape" aria-hidden="true"></span>External AI red team</dt>
-        <dd>Challenges assumptions using customer, market, and competitor evidence.</dd>
-        <dt class="thesis-role-label"><span class="thesis-context-shape thesis-context-human" aria-hidden="true"></span>Human blue team</dt>
-        <dd>Checks the evidence and decides whether to keep, revise, or defer the decision.</dd>
-      </dl>
-    </section>
-
-    <section class="resilience-section" aria-labelledby="context-title">
-      <p class="eyebrow">Collaboration context</p>
-      <div class="resilience-copy">
-        <h2 id="context-title">Collaboration in early product development</h2>
-        <p>Strategic designers often work in domains where they know how to frame a problem but are still learning the local practices and constraints. An early product concept might assume, for example, that customers can complete a new step on their own. My thesis explores how structured AI critique can surface that assumption while the concept can still change.</p>
-      </div>
-      <div class="thesis-context-row">
-        <article>
-          <h3>Past · Before AI</h3>
-          <div class="thesis-context-flow" aria-hidden="true">
-            <span class="thesis-context-shape thesis-context-human"></span> →
-            <span class="thesis-context-pair"><span class="thesis-context-shape thesis-context-human"></span><span class="thesis-context-shape thesis-context-human"></span><span class="thesis-context-shape thesis-context-human"></span></span> →
-            <span class="thesis-context-shape thesis-context-human"></span>
-          </div>
-          <p>People bring different perspectives to the concept and make the decision together.</p>
-        </article>
-        <article>
-          <h3>Present · Working with AI</h3>
-          <div class="thesis-context-flow" aria-hidden="true">
-            <span class="thesis-context-shape thesis-context-human"></span> →
-            <span class="thesis-context-shape"></span> →
-            <span class="thesis-context-shape thesis-context-human"></span>
-          </div>
-          <p>When AI returns an answer without showing how it got there, the team can lose sight of the assumptions and evidence behind it.</p>
-        </article>
-        <article>
-          <h3>Future · Proposed collaboration</h3>
-          <div class="thesis-context-flow" aria-hidden="true">
-            <span class="thesis-context-shape thesis-context-human"></span> →
-            <span class="thesis-context-pair thesis-context-stack"><span class="thesis-context-shape thesis-context-internal"></span><span class="thesis-context-shape"></span></span> →
-            <span class="thesis-context-pair"><span class="thesis-context-shape"></span><span class="thesis-context-shape thesis-context-internal"></span></span> ⇄
-            <span class="thesis-context-shape thesis-context-human"></span>
-          </div>
-          <p>Two AI red teams develop and exchange critiques. The human team can ask for clarification, weigh the evidence, and decide how to proceed.</p>
-        </article>
+        <p class="eyebrow"><span class="eyebrow-line"></span>MSc Strategic Product Design at TU Delft</p>
+        <span class="wargame-status">Work in progress</span>
+        <h1 id="thesis-title">AI as a Competitor in Business Wargaming</h1>
+        <p class="resilience-deck">An exploratory MSc thesis on early product decisions</p>
+        <p class="resilience-intro">What happens when a designer makes an early product decision and a rival company makes a move that changes the situation? I’m developing a small business wargame in which a practising designer makes decisions for a fictional startup and an AI agent plays a competitor. I want to understand which assumptions the designer revisits and how they decide what to do next.</p>
       </div>
     </section>
 
-    <section class="resilience-section" id="study" aria-labelledby="study-title">
-      <p class="eyebrow">Proposed study</p>
+    <section class="resilience-section" aria-labelledby="game-title">
+      <p class="eyebrow">Game design</p>
       <div class="resilience-copy">
-        <h2 id="study-title">Research method</h2>
-        <h3>Prototype and pilot</h3>
-        <p>I plan to pilot two comparable product decisions using a shared evidence pack from a domain unfamiliar to the participants. The pilot will check whether the tasks are comparable and whether the reasoning rubric can distinguish a well-supported decision from a weakly justified one.</p>
-        <h3>Compare two forms of AI feedback</h3>
-        <p>Each strategic designer will receive general AI feedback on one decision and a structured AI challenge on the other. In the structured condition, the AI targets one consequential assumption with a question or an evidence-grounded counterexample. I plan to counterbalance the task assignments and order while keeping the model, materials, and time comparable.</p>
-        <ol class="thesis-workflow">
-          <li>Record an initial design decision, the assumption behind it, and a short rationale.</li>
-          <li>Review the AI feedback against the evidence in the project brief.</li>
-          <li>Decide whether to keep, revise, or defer the decision, and explain why.</li>
-        </ol>
-      </div>
-      <div class="resilience-system-grid">
-        <article>
-          <h3>Decision reasoning</h3>
-          <p>Apply the same rubric to initial and final rationales in both conditions. Compare how accurately designers use evidence, acknowledge uncertainty, and justify their next step.</p>
-        </article>
-        <article>
-          <h3>Response to critique</h3>
-          <p>Review the interaction records to identify which claims designers check, accept, dispute, or defer, and how those responses relate to the evidence.</p>
-        </article>
-        <article>
-          <h3>Designer experience</h3>
-          <p>Ask how the critique felt and what prompted that reaction, then use a short debrief to explore how it shaped their response.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="resilience-section" aria-labelledby="team-title">
-      <p class="eyebrow">Organisational concept</p>
-      <div class="resilience-copy">
-        <h2 id="team-title">My hypothesis</h2>
-        <p>I hypothesise that when internal and external AI red teams review a product idea independently and then exchange critiques, they will surface a wider range of relevant assumptions and evidence gaps than if they report separately. The human blue team evaluates those challenges and decides how to proceed.</p>
-      </div>
-      <figure class="thesis-diagram">
-        <ol role="list">
-          <li class="thesis-diagram-stage thesis-diagram-blue">
-            <strong class="thesis-role-label"><span class="thesis-context-shape thesis-context-human" aria-hidden="true"></span>Frame the product decision</strong>
-            <span>The human blue team defines the concept and the decision to make. It identifies which evidence comes from inside and outside the organisation.</span>
+        <h2 id="game-title">How the game works</h2>
+        <p>A business wargame simulates competition so players can explore how another company’s actions might change their plans.</p>
+        <ol class="wargame-flow" role="list" aria-label="Four stages of the planned business wargame">
+          <li class="designer">
+            <span class="wargame-role">Designer · startup decision-maker</span>
+            <h3>1. Make an initial decision</h3>
+            <p>The designer reads the startup and market brief, chooses a product direction, and records their reasoning.</p>
           </li>
-          <li class="thesis-diagram-branches">
-            <div class="thesis-diagram-stage thesis-diagram-red">
-              <strong class="thesis-role-label"><span class="thesis-context-shape thesis-context-internal" aria-hidden="true"></span>Develop separate challenges · Internal AI red team</strong>
-              <span>Challenge assumptions using the brief, organisational capabilities, and constraints.</span>
-            </div>
-            <div class="thesis-diagram-stage thesis-diagram-red">
-              <strong class="thesis-role-label"><span class="thesis-context-shape" aria-hidden="true"></span>Develop separate challenges · External AI red team</strong>
-              <span>Challenge assumptions using customer, market, and competitor evidence.</span>
-            </div>
+          <li class="rival">
+            <span class="wargame-role">AI agent · rival company</span>
+            <h3>2. Reveal the rival’s move</h3>
+            <p>The AI makes a commercial move based on the rival’s own goals, resources, and constraints. I reveal the part the startup could observe.</p>
           </li>
-          <li class="thesis-diagram-stage thesis-diagram-red">
-            <strong class="thesis-role-label"><span class="thesis-context-shape thesis-context-internal" aria-hidden="true"></span><span class="thesis-context-shape" aria-hidden="true"></span>Exchange and refine</strong>
-            <span>The AI red teams compare independent reviews, identify overlap and blind spots, and refine their evidence-linked critiques while keeping uncertainty and disagreement visible.</span>
+          <li class="designer">
+            <span class="wargame-role">Designer · startup decision-maker</span>
+            <h3>3. Reconsider the decision</h3>
+            <p>The designer decides whether to retain, revise, or defer their choice and explains why.</p>
           </li>
-          <li class="thesis-diagram-stage thesis-diagram-blue">
-            <strong class="thesis-role-label"><span class="thesis-context-shape thesis-context-human" aria-hidden="true"></span>Evaluate and decide</strong>
-            <span>The human blue team checks the evidence, records which challenges it accepts, rejects, or modifies, and explains its product recommendation.</span>
-          </li>
-          <li class="thesis-diagram-stage thesis-diagram-blue">
-            <strong class="thesis-role-label"><span class="thesis-context-shape thesis-context-human" aria-hidden="true"></span>Learn for the next development step</strong>
-            <span>The decision and open questions could guide further research, changes to the concept, or the next product review.</span>
+          <li class="researcher">
+            <span class="wargame-role">Researcher · facilitator</span>
+            <h3>4. Debrief</h3>
+            <p>I ask what prompted them to reconsider and which parts of the exercise felt useful or limiting.</p>
           </li>
         </ol>
-        <figcaption>Five stages of the hypothesised workflow for an early product development team.</figcaption>
-      </figure>
+        <aside class="wargame-scenario" aria-labelledby="scenario-title">
+          <h3 id="scenario-title">Illustrative scenario</h3>
+          <p>A designer chooses to build an inventory tool for independent retailers, assuming they will pay for automated stock tracking. The AI rival then announces that it will bundle stock tracking into a subscription many retailers already use. The designer works out what that move means for the startup. They might keep the same target segment while changing what they plan to test with customers.</p>
+          <p>The AI acts in the rival company’s interest. The designer interprets the move and owns the startup’s decision.</p>
+        </aside>
+      </div>
     </section>
-    <div class="project-end-link"><a class="text-link" href="index.html#projects">Back to selected works <span aria-hidden="true">↗</span></a></div>
+
+    <section class="resilience-section" aria-labelledby="question">
+      <p class="eyebrow">Research question</p>
+      <div class="resilience-copy">
+        <h2 class="wargame-question" id="question">How does an AI agent function as a competitor in a small-scale business wargame for early product development?</h2>
+        <p>I’m planning an exploratory qualitative study with practising designers. I’ll examine whether the AI’s moves fit its assigned role, compare the designers’ initial and final rationales, and use short interviews to understand what they found useful or limiting. A designer can keep the same decision and still reconsider the evidence behind it.</p>
+        <p>The study aims to describe what makes an AI rival’s move credible in the exercise and how designers use it to reassess an early product choice.</p>
+      </div>
+    </section>
+
+    <section class="resilience-section wargame-compact" aria-labelledby="development-title">
+      <h2 class="eyebrow" id="development-title">In development</h2>
+      <div class="resilience-copy">
+        <p>I’m developing the market scenario, player briefs, AI competitor instructions, and facilitator guide. I plan to run two individual pilots to refine the exercise before the main study.</p>
+      </div>
+    </section>
+
+    <section class="resilience-section wargame-compact" aria-labelledby="foundations-title">
+      <h2 class="eyebrow" id="foundations-title">Research foundations</h2>
+      <div class="resilience-copy">
+        <p>Kurtz and West et al. inform the business wargame structure. Tranchero et al. inform the use of AI agents in strategic simulations.
+          <a href="https://doi.org/10.1108/10878570310505550">Kurtz (2003)</a> · <a href="https://doi.org/10.1108/JBS-11-2017-0154">West et al. (2018)</a> · <a href="https://doi.org/10.1002/smj.70112">Tranchero et al. (2026)</a>
+        </p>
+      </div>
+    </section>
+    <div class="project-end-link"><a class="text-link" href="index.html#projects">Back to selected works <span aria-hidden="true">&rarr;</span></a></div>
   </main>
 
   <footer class="footer">
