@@ -580,3 +580,49 @@ button.cv-download {
 .audio-final-link{display:grid;grid-template-columns:140px minmax(0,1fr);gap:38px;padding:0 11% 80px}.audio-final-link .text-link{grid-column:2;justify-self:start}
 @media(max-width:900px){.audio-final-link{padding-left:8%;padding-right:8%;grid-template-columns:100px minmax(0,1fr);gap:25px}}
 @media(max-width:750px){.audio-final-link{padding:0 7% 55px;grid-template-columns:1fr;gap:0}.audio-final-link .text-link{grid-column:1}}
+
+.thesis-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-inline: 11%;
+  border-bottom: 1px solid var(--line);
+}
+.thesis-nav a {
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+}
+.thesis-nav a[aria-current="page"] {
+  border-color: var(--highlight);
+  font-weight: 700;
+}
+.thesis-nav a:hover { color: var(--accent); }
+.thesis-review-hero.resilience-hero {
+  grid-template-columns: minmax(0, 900px);
+  min-height: auto;
+}
+.thesis-review-hero.resilience-hero h1 { font-size: clamp(42px, 6.5vw, 88px); }
+.thesis-review-hero .resilience-intro { max-width: 640px; margin: 0; }
+.thesis-review-topics { padding-inline-start: 1.25em; }
+.thesis-review-topics li + li { margin-top: 12px; }
+.thesis-matrix-copy { min-width: 0; }
+.thesis-matrix-columns { margin-bottom: 12px; }
+.thesis-matrix-columns summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.thesis-matrix-scroll { overflow-x: auto; }
+.thesis-matrix { border-collapse: collapse; min-width: 1120px; font-size: 14px; }
+.thesis-matrix-columns:not([open]) + .thesis-matrix-scroll .thesis-matrix { min-width: 950px; }
+.thesis-matrix-columns:not([open]) + .thesis-matrix-scroll .thesis-matrix tr > :is(:nth-child(2), :nth-child(3)) {
+  display: none;
+}
+.thesis-matrix caption { text-align: left; padding-block: 0 12px; }
+.thesis-matrix th,
+.thesis-matrix td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.thesis-matrix thead th { border-bottom-color: var(--ink); }
+@media (max-width: 900px) { .thesis-nav { padding-inline: 8%; } }
+@media (max-width: 750px) { .thesis-nav { padding-inline: 7%; } }
+@media (max-width: 420px) { .thesis-nav { padding-inline: 6%; } }
