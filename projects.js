@@ -295,7 +295,7 @@ function syncTagButtons() {
 }
 
 function renderProjects() {
-  const query = search.value.trim().toLowerCase();
+  const query = search?.value.trim().toLowerCase() ?? "";
   const visible = portfolio.projects.filter(project => !project.archived && (() => {
     const matchesTab = activeFilter === "all" || project.type === activeFilter;
     const matchesTag = !activeTag || (project.tags || []).some(tag => tag.toLowerCase() === activeTag.toLowerCase());
@@ -309,7 +309,7 @@ function renderProjects() {
       ? ["Publications & conferences", "Items will appear here when you add them."]
       : activeFilter === "talks"
         ? ["Guest lectures & talks", "Items will appear here when you add them."]
-        : ["No matching projects", "Try a different search or topic."];
+        : ["No matching projects", "Try a different project filter."];
     grid.innerHTML = `<div class="empty-state"><div class="empty-symbol" aria-hidden="true">✳</div><h3>${copy[0]}</h3><p>${copy[1]}</p></div>`;
     syncTagButtons();
     return;
@@ -393,7 +393,7 @@ filters.forEach(button => button.addEventListener("click", () => {
   renderTagFilters();
   renderProjects();
 }));
-search.addEventListener("input", renderProjects);
+search?.addEventListener("input", renderProjects);
 document.addEventListener("click", event => {
   const topicButton = event.target.closest("[data-project-topic]");
   if (topicButton) {
