@@ -606,6 +606,57 @@ button.cv-download {
 .thesis-review-topics { padding-inline-start: 1.25em; }
 .thesis-review-topics li + li { margin-top: 12px; }
 .thesis-matrix-copy { min-width: 0; }
+.scopus-flow {
+  --flow-connector: var(--muted);
+  margin: 20px 0 0;
+}
+.scopus-flow-stages { list-style: none; padding: 0; margin: 0 0 16px; }
+.scopus-flow-stages li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+  position: relative;
+}
+.scopus-flow-stages li + li { margin-top: 24px; }
+.scopus-flow-node,
+.scopus-flow-branch {
+  position: relative;
+  border: 1px solid var(--flow-connector);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.scopus-flow-node {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  border-color: var(--accent);
+}
+.scopus-flow-branch { background: var(--paper); }
+.scopus-flow-stages li:last-child .scopus-flow-node {
+  background: color-mix(in srgb, var(--highlight) 34%, var(--paper));
+  border-color: var(--ink);
+}
+.scopus-flow-stages li + li .scopus-flow-node::before,
+.scopus-flow-branch::before {
+  content: "";
+  position: absolute;
+  background: var(--flow-connector);
+}
+.scopus-flow-stages li + li .scopus-flow-node::before {
+  width: 1px;
+  height: 24px;
+  bottom: 100%;
+  left: 50%;
+}
+.scopus-flow-branch::before {
+  width: 24px;
+  height: 1px;
+  top: 50%;
+  right: 100%;
+}
+.scopus-flow figcaption { font-size: 14px; }
 .thesis-matrix-columns { margin-bottom: 12px; }
 .thesis-matrix-columns summary { width: fit-content; cursor: pointer; font-weight: 600; }
 .thesis-matrix-scroll { overflow-x: auto; }
