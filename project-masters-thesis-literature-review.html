@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Anqi Huang's TU Delft MSc thesis on AI competitors in business wargaming in early product development.">
+  <meta name="description" content="Anqi Huang’s literature review on how designers respond to an AI competitor in a business wargame, with a search log, screening diagram and evidence matrix.">
   <title>Literature Review | Anqi Huang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="resilience-page">
+<body class="resilience-page review-page">
   <header class="topbar" id="top">
     <a class="wordmark" href="index.html" aria-label="Anqi Huang, home">Anqi Huang</a>
     <nav aria-label="Main navigation">
@@ -32,7 +32,16 @@
         <p class="eyebrow"><span class="eyebrow-line"></span>AI as a Competitor in Business Wargaming</p>
         <h1 id="review-title">Literature review</h1>
         <p class="resilience-deck">Work in progress</p>
-        <p class="resilience-intro">I’m reviewing how business wargames model competition, how AI agents can play strategic roles, and how designers reconsider early product decisions when the situation changes.</p>
+        <p class="resilience-intro">A designer can keep the same product idea and still change their mind about who needs it or why it might work. I’m exploring how a move by an AI competitor might prompt that kind of reconsideration.</p>
+        <p><small>This project will be updated over the next few months. Stay tuned for updates.</small></p>
+        <nav class="review-steps" aria-label="Review steps">
+          <a href="#scope-title">Scope</a>
+          <a href="#search-title">Literature</a>
+          <a href="#screening-title">Screening</a>
+          <a href="#matrix-title">Literature Matrix</a>
+          <a href="#synthesis-title">Theme Coding</a>
+          <a href="#gap-title">Gap</a>
+        </nav>
       </div>
     </section>
 
@@ -40,12 +49,11 @@
       <p class="eyebrow">Step 1</p>
       <div class="resilience-copy">
         <h2 id="scope-title">Scope</h2>
-        <p><strong>Nathan Crilly supplement.</strong> I ask how problem–solution co-evolution, design fixation and entrepreneurial pivoting can help explain what designers reconsider after a simulated rival move.</p>
-        <p>My starting question is how practising designers reconsider early product decisions after an AI competitor makes a move in a simulated market. I’m approaching that question through three areas of literature.</p>
+        <p>How does an AI agent function as a competitor in a small-scale business wargame for early product development?</p>
         <ul class="thesis-review-topics">
-          <li><strong>Business wargaming.</strong> How do scenarios, player briefs, and rules shape the moves players can make?</li>
-          <li><strong>AI in strategic simulations.</strong> What makes an AI competitor’s move plausible given its goals, resources, and constraints?</li>
-          <li><strong>Design reasoning.</strong> How do designers revisit assumptions and use evidence to retain, revise, or defer a decision?</li>
+          <li><strong>Design reasoning.</strong> What leads designers to retain, revise or defer an early product decision?</li>
+          <li><strong>Human–AI interaction.</strong> How do designers judge the credibility of a rival’s move and decide which assumptions to revisit?</li>
+          <li><strong>Business wargaming.</strong> How do the scenario, player roles and rules shape the moves a competitor can make?</li>
         </ul>
       </div>
     </section>
@@ -54,31 +62,36 @@
       <p class="eyebrow">Step 2</p>
       <div class="resilience-copy">
         <h2 id="search-title">Literature</h2>
-        <p>I ran the first searches in Scopus on 11 December 2026 using titles, abstracts, and keywords, with no filters applied. These counts come from the search results before screening.</p>
-        <ul class="thesis-review-topics">
-          <li><details>
-            <summary><strong>Business wargaming</strong> · 0 results</summary>
+        <p>On 11 December 2026, I ran three web searches restricted to publisher websites and four supplementary searches in Scopus. The search log records the exact terms for each query.</p>
+        <div class="review-log">
+          <details>
+            <summary>Design Studies</summary>
+            <p>My primary source for how designers frame problems, develop concepts and recognise fixation.</p>
+            <p><code>site:sciencedirect.com "Design Studies" ("problem-solution co-evolution" OR "design fixation") AND ("problem framing" OR "concept development" OR uncertainty)</code></p>
+          </details>
+          <details>
+            <summary>ACM Digital Library</summary>
+            <p>My secondary source for how people scrutinise AI outputs and respond to challenges.</p>
+            <p><code>site:dl.acm.org ("AI-assisted decision-making" OR "human-AI collaboration") AND ("cognitive forcing" OR "critical reflection" OR "overreliance")</code></p>
+          </details>
+          <details>
+            <summary>Journal of Product Innovation Management</summary>
+            <p>Research on how teams evaluate early product ideas under market uncertainty.</p>
+            <p><code>site:onlinelibrary.wiley.com "Journal of Product Innovation Management" ("front end of innovation" OR "early product development" OR "fuzzy front end") AND ("decision making" OR "market uncertainty" OR competition)</code></p>
+          </details>
+          <details>
+            <summary>Scopus <span>Supplementary</span></summary>
+            <p>I searched titles, abstracts and keywords without filters. When the first wargaming query returned no results, I broadened the terms and added spelling variants.</p>
+            <p><strong>Business wargaming</strong> · <a href="https://www.scopus.com/pages/search/publications?searchId=5743b69d-7219-4aa2-9d21-dd3d76c10d83">0 results</a></p>
             <p><code>TITLE-ABS-KEY(("business wargaming" OR "competitive simulation") AND ("scenario design" OR "strategic decision-making"))</code></p>
-            <p><a href="https://www.scopus.com/pages/search/publications?searchId=5743b69d-7219-4aa2-9d21-dd3d76c10d83">View Scopus results</a></p>
-          </details></li>
-          <li><details>
-            <summary><strong>AI in strategic simulations</strong> · 29 results</summary>
+            <p><strong>AI in strategic simulations</strong> · <a href="https://www.scopus.com/pages/search/publications?searchId=5084144f-4d4e-4b87-92ab-eaffc0266352">29 results</a></p>
             <p><code>TITLE-ABS-KEY(("LLM agent" OR "AI agent") AND ("role-play" OR "business simulation" OR "competitor behaviour"))</code></p>
-            <p><a href="https://www.scopus.com/pages/search/publications?searchId=5084144f-4d4e-4b87-92ab-eaffc0266352">View Scopus results</a></p>
-          </details></li>
-          <li><details>
-            <summary><strong>Design reasoning</strong> · 17 results</summary>
+            <p><strong>Design reasoning</strong> · <a href="https://www.scopus.com/pages/search/publications?searchId=c2025a77-f2f9-4b62-a7e7-16992a834e67">17 results</a></p>
             <p><code>TITLE-ABS-KEY(("problem-solution co-evolution" OR "design reasoning") AND ("early product development" OR assumptions OR "decision revision"))</code></p>
-            <p><a href="https://www.scopus.com/pages/search/publications?searchId=c2025a77-f2f9-4b62-a7e7-16992a834e67">View Scopus results</a></p>
-          </details></li>
-          <li><details>
-            <summary><strong>Business wargaming, broader query</strong> · 21 results</summary>
+            <p><strong>Business wargaming, broader query</strong> · <a href="https://www.scopus.com/pages/search/publications?searchId=6e7ba041-7c8b-455d-b7c2-f7e7e425e667">21 results</a></p>
             <p><code>TITLE-ABS-KEY("business wargaming" OR "business war gaming" OR "competitive wargaming" OR "competitive war gaming")</code></p>
-            <p><a href="https://www.scopus.com/pages/search/publications?searchId=6e7ba041-7c8b-455d-b7c2-f7e7e425e667">View Scopus results</a></p>
-          </details></li>
-        </ul>
-        <p>The first business wargaming query returned zero results. I removed the requirement to match scenario design or strategic decision-making and added spelling variants. The broader search returned 21 records for screening.</p>
-        <p><strong>Targeted author search.</strong> I searched by Nathan Crilly’s name with <em>co-evolution</em>, <em>design fixation</em> and <em>entrepreneurial pivot</em>, then checked Cambridge’s institutional repository and publisher records. I prioritised four papers that directly address changes to problem frames, solution concepts or venture direction.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -86,59 +99,64 @@
       <p class="eyebrow">Step 3</p>
       <div class="resilience-copy">
         <h2 id="screening-title">Screening</h2>
-        <p><strong>Crilly supplement.</strong> I screened the four prioritised papers against the design-reasoning criterion and checked their full texts. All four were included. The two co-evolution articles contribute conceptual arguments, the expert-design study contributes interview evidence, and the pivot study contributes adjacent evidence on changing venture direction. The Scopus flow below reports the database search.</p>
-        <p><strong>Include</strong> journal articles, conference papers and substantive book chapters that explain at least one of the following.</p>
-        <ul class="thesis-review-topics">
-          <li>How business wargames model competition or structure strategic decisions.</li>
-          <li>How AI agents make strategic moves in simulations, with details about their roles, goals, constraints or evaluation.</li>
-          <li>How designers revisit assumptions, reframe problems or revise early product decisions in response to new information.</li>
-        </ul>
-        <p><strong>Exclude</strong> proceedings listings, editorials and brief notices without a substantive method, analysis or conceptual contribution. Exclude military-only exercises, unrelated uses of AI role-play and technical design optimisation unless the work explicitly addresses a mechanism relevant to one of the three review questions.</p>
-        <p>Remove duplicate records by DOI, then compare titles, authors and publication years where the DOI is missing. Screen titles and abstracts first and carry uncertain records forward. Read the full texts of eligible and uncertain records against the same criteria. Record one primary reason per full-text exclusion and track unavailable reports separately.</p>
-        <h3 id="scopus-flow-title">Scopus screening flow</h3>
-        <figure class="scopus-flow" aria-labelledby="scopus-flow-title">
+        <p><strong>Include</strong> research and theory papers that explain how designers reconsider early product decisions, how people assess AI input, or how games and AI agents simulate competition.</p>
+        <p><strong>Exclude</strong> brief notices, editorials, proceedings listings and studies that mention these topics only in passing. I also excluded unrelated applications of role-play and technical optimisation.</p>
+        <p>I checked duplicates by DOI or by title, authors and year. I screened titles and abstracts first, carrying uncertain cases forward for full-text review.</p>
+        <h3 id="venue-screening-title">Search and screening flow</h3>
+        <figure class="scopus-flow" aria-labelledby="venue-screening-title">
           <ol class="scopus-flow-stages">
             <li>
-              <div class="scopus-flow-node"><strong>67</strong> Scopus records identified</div>
-              <div class="scopus-flow-branch"><strong>1</strong> duplicate removed</div>
+              <div class="scopus-flow-node"><strong>Results identified</strong>11 publisher results · 67 Scopus records</div>
+              <div class="scopus-flow-branch"><strong>Removed before screening</strong>2 duplicate publisher links, 2 previously assessed papers and 1 Scopus duplicate</div>
             </li>
             <li>
-              <div class="scopus-flow-node"><strong>66</strong> screened by title and abstract</div>
-              <div class="scopus-flow-branch"><strong>37</strong> excluded at screening</div>
+              <div class="scopus-flow-node"><strong>Titles and abstracts screened</strong>7 publisher results · 66 Scopus records</div>
+              <div class="scopus-flow-branch"><strong>Outside scope</strong>2 publisher results · 37 Scopus records</div>
             </li>
             <li>
-              <div class="scopus-flow-node"><strong>29</strong> advanced to full-text review</div>
-              <div class="scopus-flow-branch"><strong>8</strong> awaiting retrieval or verification</div>
+              <div class="scopus-flow-node"><strong>Full texts sought</strong>5 publisher results · 29 Scopus records</div>
+              <div class="scopus-flow-branch"><strong>Awaiting retrieval or verification</strong>1 publisher result · 8 Scopus records</div>
             </li>
             <li>
-              <div class="scopus-flow-node"><strong>21</strong> full texts assessed</div>
-              <div class="scopus-flow-branch"><strong>5</strong> excluded after full-text review</div>
+              <div class="scopus-flow-node"><strong>Full texts assessed</strong>4 publisher results · 21 Scopus records</div>
+              <div class="scopus-flow-branch"><strong>Excluded after assessment</strong>1 publisher result · 5 Scopus records</div>
             </li>
             <li>
-              <div class="scopus-flow-node"><strong>16</strong> included from Scopus</div>
+              <div class="scopus-flow-node"><strong>Eligible papers</strong>3 new papers from publisher searches · 16 from Scopus</div>
             </li>
           </ol>
-          <figcaption>Interim flow based on <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020</a>. The four papers from the targeted Crilly search are counted separately.</figcaption>
+          <figcaption>Interim flow adapted from <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020</a>. The three publisher searches and Scopus may overlap, so the counts are shown by source. Additional targeted searches appear in the matrix and fall outside this flow.</figcaption>
         </figure>
-        <template id="scopus-screening-archive">
-        <h3>Scopus screening flow</h3>
-        <figure style="margin-inline:0">
-          <figcaption>Interim flow based on <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020</a>. Full-text assessment is in progress.</figcaption>
-          <ol class="thesis-review-topics">
-            <li><strong>Identification.</strong> 67 Scopus records identified. One duplicate removed. The duplicate entries for Kodalle, Harten and Metz (2020) shared a title, authors, year and abstract.</li>
-            <li><strong>Screening.</strong> 66 unique records screened by title and available abstract. 37 excluded. Common reasons were an unrelated application, a proceedings listing or briefing, and a publication type outside the eligibility rules.</li>
-            <li><strong>Eligibility.</strong> 29 reports advanced to full-text review. Of the 21 assessed in full text, 16 meet the criteria and five were excluded for scope. The exclusions concern a cooperative puzzle, operational knowledge mediation, feedback training, retrospective rationale documentation, and formal modelling without observations of decision revision. Eight reports still require full-text retrieval or verification.</li>
-          </ol>
-        </figure>
-        <details>
-          <summary>Full texts assessed so far</summary>
+        <details class="review-decisions">
+          <summary>Screening decisions and exclusions</summary>
           <ul class="thesis-review-topics">
-            <li>Schwarz, Ram and Rohrbeck (2019) combine scenario planning with competitive moves and countermoves. The paper informs how I set the starting conditions and define the competitors’ responses. <a href="https://doi.org/10.1016/j.futures.2018.10.001">Read the paper</a>.</li>
-            <li>Martinec and colleagues (2020) analyse how teams move between thinking about the problem and exploring possible solutions during conceptual design. The paper informs how I can trace changes in participants’ reasoning. <a href="https://doi.org/10.3390/app10186303">Read the paper</a>.</li>
-            <li>Hatchuel and Weil (2003) explain how new knowledge can expand the concepts designers consider, and how concepts can prompt further validation. The paper provides a theoretical basis for distinguishing changes to a concept from requests for more evidence. <a href="https://www.designsociety.org/publication/24204/a_new_approach_of_innovative_design_an_introduction_to_c-k_theory">Read the paper</a>.</li>
+            <li><strong>Already assessed.</strong> The <em>Design Studies</em> search returned two papers already in the matrix, each under multiple links.</li>
+            <li><strong>Excluded at screening.</strong> The <a href="https://doi.org/10.1145/3577011">pathology workflow study</a> and the <a href="https://doi.org/10.1145/3651990">developer trust study</a> examined how people use AI tools. Neither examined how a challenge prompted someone to reconsider a decision.</li>
+            <li><strong>Eligible.</strong> I assessed the <a href="https://doi.org/10.1111/jpim.12136">intuition framework</a> through the corresponding thesis chapter. The studies on <a href="https://doi.org/10.1111/jpim.12585">rapid validity testing</a> and <a href="https://doi.org/10.1145/3816954">AI counterarguments</a> also met the criteria.</li>
+            <li><strong>Excluded after reading.</strong> One publisher result was a <a href="https://doi.org/10.1111/jpim.12213">special issue introduction</a>. Five Scopus papers covered cooperative puzzles, operational knowledge, feedback training, retrospective documentation or formal modelling without observing decision revision.</li>
+            <li><strong>Pending.</strong> The <a href="https://doi.org/10.1111/j.0737-6782.2004.00068.x">front-end decision model by Reid and De Brentani</a> awaits full-text verification. The eight pending Scopus papers appear as abstract-only entries in the matrix.</li>
+            <li><strong>Additional searches.</strong> I also assessed four papers from <em>Design Studies</em> and two from ACM on design reasoning, decision support and reflection. These searches lack complete screening counts.</li>
           </ul>
         </details>
-        </template>
+          <template id="scopus-screening-archive">
+          <h3>Scopus screening flow</h3>
+          <figure style="margin-inline:0">
+            <figcaption>Interim flow based on <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020</a>. Full-text assessment is in progress.</figcaption>
+            <ol class="thesis-review-topics">
+              <li><strong>Identification.</strong> 67 Scopus records identified. One duplicate removed. The duplicate entries for Kodalle, Harten and Metz (2020) shared a title, authors, year and abstract.</li>
+              <li><strong>Screening.</strong> 66 unique records screened by title and available abstract. 37 excluded. Common reasons were an unrelated application, a proceedings listing or briefing, and a publication type outside the eligibility rules.</li>
+              <li><strong>Eligibility.</strong> 29 reports advanced to full-text review. Of the 21 assessed in full text, 16 meet the criteria and five were excluded for scope. The exclusions concern a cooperative puzzle, operational knowledge mediation, feedback training, retrospective rationale documentation, and formal modelling without observations of decision revision. Eight reports still require full-text retrieval or verification.</li>
+            </ol>
+          </figure>
+          <details>
+            <summary>Full texts assessed so far</summary>
+            <ul class="thesis-review-topics">
+              <li>Schwarz, Ram and Rohrbeck (2019) combine scenario planning with competitive moves and countermoves. The paper informs how I set the starting conditions and define the competitors’ responses. <a href="https://doi.org/10.1016/j.futures.2018.10.001">Read the paper</a>.</li>
+              <li>Martinec and colleagues (2020) analyse how teams move between thinking about the problem and exploring possible solutions during conceptual design. The paper informs how I can trace changes in participants’ reasoning. <a href="https://doi.org/10.3390/app10186303">Read the paper</a>.</li>
+              <li>Hatchuel and Weil (2003) explain how new knowledge can expand the concepts designers consider, and how concepts can prompt further validation. The paper provides a theoretical basis for distinguishing changes to a concept from requests for more evidence. <a href="https://www.designsociety.org/publication/24204/a_new_approach_of_innovative_design_an_introduction_to_c-k_theory">Read the paper</a>.</li>
+            </ul>
+          </details>
+          </template>
       </div>
     </section>
 
@@ -146,13 +164,13 @@
       <p class="eyebrow">Step 4</p>
       <div class="resilience-copy thesis-matrix-copy">
         <h2 id="matrix-title">Literature Matrix</h2>
-        <p>Papers are listed alphabetically by first author. Abstract-based entries are provisional.</p>
+        <p>The 42 papers are listed alphabetically by first author. I assessed 34 full texts, including 5 exclusions. The remaining 8 entries are based on abstracts and are provisional.</p>
         <details class="thesis-matrix-columns">
           <summary aria-controls="thesis-matrix-table">Authors and year</summary>
         </details>
         <div class="thesis-matrix-scroll" role="region" aria-labelledby="matrix-title" tabindex="0">
           <table class="thesis-matrix" id="thesis-matrix-table">
-            <caption>Evidence and assessment status for 33 papers</caption>
+            <caption class="sr-only">Evidence and assessment status for 42 papers</caption>
             <thead>
               <tr>
                 <th scope="col">Paper</th>
@@ -168,7 +186,29 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><a href="https://arxiv.org/html/2512.03466v1">AsymPuzl: A minimal puzzle testbed for LLM-based two agent communication with information asymmetry</a><br><small><a href="https://www.scopus.com/pages/publications/105046212673">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1145/3689042">Reflexive Data Curation</a></th>
+                <td>Arzberger, Lupetti &amp; Giaccardi</td>
+                <td>2024</td>
+                <td>Reflexive human–AI practice and uncertainty.</td>
+                <td>Research through Design.</td>
+                <td>Three introspective design experiments on gender categories in children’s toys.</td>
+                <td>Unexpected outputs and uncertain classifications helped surface the designer’s assumptions about data and categories.</td>
+                <td>Situated first-person inquiry. The experiments did not evaluate a competitive decision task.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1145/3449287">To Trust or to Think</a></th>
+                <td>Buçinca, Malaya &amp; Gajos</td>
+                <td>2021</td>
+                <td>Dual-process cognition and overreliance on AI.</td>
+                <td>Experiment comparing cognitive forcing interventions with explanation-based interfaces.</td>
+                <td>199 participants completing AI-assisted decisions.</td>
+                <td>Forcing deliberation reduced acceptance of incorrect recommendations compared with simpler explanation interfaces. Interventions could also be less well liked.</td>
+                <td>The task had an objectively better answer. Early product decisions often lack that benchmark.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2512.03466v1">AsymPuzl: A minimal puzzle testbed for LLM-based two agent communication with information asymmetry</a></th>
                 <td>Cadet, Koh &amp; Chin</td>
                 <td>2025 preprint</td>
                 <td>Information asymmetry and multi-agent coordination</td>
@@ -179,7 +219,18 @@
                 <td>Full text assessed; excluded</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1145/3750069.3750098">GenAI for Debiasing: Evaluating a Custom Chatbot as Reflective Partner in Sustainable Design Education</a><br><small><a href="https://www.scopus.com/pages/publications/105022169834">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1016/j.destud.2023.101219">Method in their madness</a></th>
+                <td>Cash, Gonçalves &amp; Dorst</td>
+                <td>2023</td>
+                <td>Cognitive co-evolution and perceived uncertainty.</td>
+                <td>Secondary analysis of think-aloud protocols, sketches and video.</td>
+                <td>31 novice designers in individual 45-minute tasks.</td>
+                <td>The model connects changes in perceived uncertainty and design cognition to what designers do and produce.</td>
+                <td>Student sample and constrained task. Transfer to experienced designers and team settings requires further study.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1145/3750069.3750098">GenAI for Debiasing: Evaluating a Custom Chatbot as Reflective Partner in Sustainable Design Education</a></th>
                 <td>Cavallin</td>
                 <td>2025</td>
                 <td>Cognitive bias, metacognitive scaffolding and Socratic questioning.</td>
@@ -190,7 +241,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1145/3454127.3456595">An agent organizational method for modeling the complexity of the design process</a><br><small><a href="https://www.scopus.com/pages/publications/85120900533">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1145/3454127.3456595">An agent organizational method for modeling the complexity of the design process</a></th>
                 <td>Chaouni Benabdellah, Benghabrit, Bouhaddou &amp; Zekhnini</td>
                 <td>2021</td>
                 <td>Complex systems and agent-oriented organisational modelling</td>
@@ -201,7 +252,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1007/978-3-032-41230-0_18">From Requirement Providers to Human–AI Team Co-designers: Business Experts Bridged with IS/IT Experts by AI Mediator</a><br><small><a href="https://www.scopus.com/pages/publications/105055046187">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1007/978-3-032-41230-0_18">From Requirement Providers to Human–AI Team Co-designers: Business Experts Bridged with IS/IT Experts by AI Mediator</a></th>
                 <td>Chen, Gou, Li, Zhang &amp; Shen</td>
                 <td>2026</td>
                 <td>Human–AI co-design and tacit business knowledge</td>
@@ -220,6 +271,17 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
+                <th scope="row"><a href="https://doi.org/10.1016/j.destud.2019.07.003">Creativity and fixation in the real world: Three case studies of invention, design and innovation</a></th>
+                <td>Crilly &amp; Moroşanu Firth</td>
+                <td>2019</td>
+                <td>Design fixation and co-evolution across levels of detail.</td>
+                <td>Retrospective case studies using interviews and prototype sequences.</td>
+                <td>Three product projects involving a saw, a plug and a bicycle wheel.</td>
+                <td>Earlier breakthroughs sometimes created later blocks. Changes occurred across multiple design spaces and levels of detail.</td>
+                <td>Projects were selected for visible change and were undertaken largely by individual designers. The study cannot establish how common the observed patterns are.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
                 <th scope="row"><a href="https://doi.org/10.1016/j.sheji.2021.07.003">The evolution of “co-evolution”, Part I</a></th><td>Nathan Crilly</td><td>2021</td><td>Problem finding, problem solving and design fixation.</td><td>Critical review of design literature and comparison with other creative practices.</td><td>Published literature. No participant sample.</td><td>Problem and solution descriptions are relative to one another and to the level of analysis. A change to one may reopen exploration of the other.</td><td>The proposed relationship between co-evolution and overcoming fixation needs empirical testing.</td>
                 <td>Full text assessed</td>
               </tr>
@@ -228,7 +290,29 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1007/978-1-4471-4111-2_3">A Micro View of Design Reasoning: Two-Way Shifts Between Embodiment and Rationale</a><br><small><a href="https://www.scopus.com/pages/publications/105038342049">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1016/S0142-694X(01)00009-6">Creativity in the design process: Co-evolution of problem–solution</a></th>
+                <td>Dorst &amp; Cross</td>
+                <td>2001</td>
+                <td>Problem–solution co-evolution and creative reframing.</td>
+                <td>Design protocol analysis with evaluations of the resulting proposals.</td>
+                <td>Nine experienced industrial designers.</td>
+                <td>The protocols support a model in which exploring a solution can change how a designer understands the problem. The authors distinguish default and surprise spaces.</td>
+                <td>Small protocol sample and a bounded task. The study did not include a simulated competitor.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1111/jpim.12136">Using Intuition in Fuzzy Front-End Decision-Making: A Conceptual Framework</a></th>
+                <td>Eling, Griffin &amp; Langerak</td>
+                <td>2014</td>
+                <td>Intuition and analysis in early innovation.</td>
+                <td>Conceptual framework, assessed from the corresponding thesis chapter.</td>
+                <td>No original participant sample in the conceptual paper.</td>
+                <td>Distinguishes decisions in problem definition, idea generation and concept development and proposes how intuition and analysis can contribute.</td>
+                <td>Conceptual propositions require empirical testing.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1007/978-1-4471-4111-2_3">A Micro View of Design Reasoning: Two-Way Shifts Between Embodiment and Rationale</a></th>
                 <td>Goldschmidt</td>
                 <td>2013</td>
                 <td>Visual design reasoning and embodiment–rationale shifts</td>
@@ -250,7 +334,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1061/JMENEA.MEENG-7144">Tacit Collusion by LLM Agents in Construction Bidding: Evidence from a Simulated Bidding Environment</a><br><small><a href="https://www.scopus.com/pages/publications/105022479287">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1061/JMENEA.MEENG-7144">Tacit Collusion by LLM Agents in Construction Bidding: Evidence from a Simulated Bidding Environment</a></th>
                 <td>Heo, Ahn &amp; Park</td>
                 <td>2026 (online 2025)</td>
                 <td>Tacit collusion in repeated competition</td>
@@ -261,7 +345,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.4013/sdrj.2026.191.04">From Operational Conditions to Design Knowledge: Situated Problem Reformulation in an Infrastructure-Constrained Development Context</a><br><small><a href="https://www.scopus.com/pages/publications/105054107097">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.4013/sdrj.2026.191.04">From Operational Conditions to Design Knowledge: Situated Problem Reformulation in an Infrastructure-Constrained Development Context</a></th>
                 <td>Kaulicke &amp; Cremades</td>
                 <td>2026</td>
                 <td>Situated problem reformulation</td>
@@ -272,7 +356,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.34190/GBL.20.148">Gamification of strategic thinking: A COTS boardgame for learning strategy development and strategy implementation (COVID-19 improvised online facilitation)</a><br><small><a href="https://www.scopus.com/pages/publications/85096703160">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.34190/GBL.20.148">Gamification of strategic thinking: A COTS boardgame for learning strategy development and strategy implementation (COVID-19 improvised online facilitation)</a></th>
                 <td>Kodalle, Harten &amp; Metz</td>
                 <td>2020</td>
                 <td>Experiential learning and strategic thinking</td>
@@ -283,7 +367,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.34190/GBL.21.127">Gamification of strategic thinking: A COTS boardgame for learning scrum, strategy development and strategy implementation</a><br><small><a href="https://www.scopus.com/pages/publications/85120714880">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.34190/GBL.21.127">Gamification of strategic thinking: A COTS boardgame for learning scrum, strategy development and strategy implementation</a></th>
                 <td>Kodalle, Schmidt, Thomas &amp; Metz</td>
                 <td>2021</td>
                 <td>Experiential learning, Scrum and strategic thinking</td>
@@ -294,7 +378,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1007/978-3-030-72132-9_19">The Perception of Business Wargaming Practices Among Strategic and Competitive Intelligence Professionals</a><br><small><a href="https://www.scopus.com/pages/publications/85107301355">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1007/978-3-030-72132-9_19">The Perception of Business Wargaming Practices Among Strategic and Competitive Intelligence Professionals</a></th>
                 <td>Kowalik</td>
                 <td>2021</td>
                 <td>Competitive intelligence and strategy simulation</td>
@@ -305,7 +389,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1108/10878570310505550">“Business wargaming”: simulations guide crucial strategy decisions</a><br><small><a href="https://www.scopus.com/pages/publications/84993012367">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1108/10878570310505550">“Business wargaming”: simulations guide crucial strategy decisions</a></th>
                 <td>Kurtz</td>
                 <td>2003</td>
                 <td>Strategic planning and stakeholder role-play</td>
@@ -316,7 +400,18 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1016/j.ijhcs.2025.103687">Feed-O-Meter: Investigating AI-generated mentee personas as interactive agents for scaffolding design feedback practice</a><br><small><a href="https://www.scopus.com/pages/publications/105023176516">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1145/3816954">Investigating LLM-Powered Dissenting Minority Support in Power-Imbalanced Group Decision-Making</a></th>
+                <td>Lee, Hwang, Kim, Kim &amp; Lee</td>
+                <td>2026</td>
+                <td>Dissent, power asymmetry and AI intervention.</td>
+                <td>Mixed-methods group experiment comparing baseline, AI-generated counterarguments and AI-mediated messaging.</td>
+                <td>96 participants in 24 groups.</td>
+                <td>Counterarguments fostered a more flexible discussion and higher satisfaction. Mediated messages increased participation and reduced perceived psychological safety.</td>
+                <td>Text-based lab setting, four-person groups and one national sample limit transfer. Perceived power dynamics were not directly measured.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1016/j.ijhcs.2025.103687">Feed-O-Meter: Investigating AI-generated mentee personas as interactive agents for scaffolding design feedback practice</a></th>
                 <td>Lim, D. Choi, DaEun Choi, Nam &amp; Hong</td>
                 <td>2026</td>
                 <td>Role-play and scaffolding design feedback</td>
@@ -338,7 +433,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://codesign.berkeley.edu/papers/mirabito-communicate-rationale-idetc/">Investigating How Engineers and Designers Communicate Design Rationale</a><br><small><a href="https://www.scopus.com/pages/publications/85142480324">Scopus record</a></small></th>
+                <th scope="row"><a href="https://codesign.berkeley.edu/papers/mirabito-communicate-rationale-idetc/">Investigating How Engineers and Designers Communicate Design Rationale</a></th>
                 <td>Mirabito &amp; Goucher-Lambert</td>
                 <td>2022</td>
                 <td>Design rationale and communication</td>
@@ -349,7 +444,7 @@
                 <td>Full text assessed; excluded</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1115/1.4072149">Natural Language Designing Language as a Design Medium in Architectural Education</a><br><small><a href="https://www.scopus.com/pages/publications/105044588070">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1115/1.4072149">Natural Language Designing Language as a Design Medium in Architectural Education</a></th>
                 <td>Nikolaeva &amp; Guaralda</td>
                 <td>2026</td>
                 <td>Language as a design medium</td>
@@ -360,7 +455,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://link.springer.com/chapter/10.1007/978-3-031-36224-8_6">Dealing with Complexity in Uncertain Environments: Wargaming in Transition</a><br><small><a href="https://www.scopus.com/pages/publications/105038552843">Scopus record</a></small></th>
+                <th scope="row"><a href="https://link.springer.com/chapter/10.1007/978-3-031-36224-8_6">Dealing with Complexity in Uncertain Environments: Wargaming in Transition</a></th>
                 <td>Oriesek &amp; Song</td>
                 <td>2023</td>
                 <td>Strategic decision-making under uncertainty</td>
@@ -371,7 +466,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1017/pds.2021.30">A topological formalism for quantitative analysis of design spaces</a><br><small><a href="https://www.scopus.com/pages/publications/85117834527">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1017/pds.2021.30">A topological formalism for quantitative analysis of design spaces</a></th>
                 <td>Ortiz, Summers, Coykendall, Roberts &amp; Rai</td>
                 <td>2021</td>
                 <td>Problem–solution co-evolution and mathematical topology</td>
@@ -382,7 +477,18 @@
                 <td>Full text assessed; excluded</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1109/COG60054.2024.10645581">A Tabletop Game to Study Business Wargaming in the P-LEO SATCOM Marketplace</a><br><small><a href="https://www.scopus.com/pages/publications/85203558279">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1111/jpim.12585">Rapid validity testing at the front end of innovation</a></th>
+                <td>Peña Häufler, Globocnik, Landaeta Saldías &amp; Salomo</td>
+                <td>2021</td>
+                <td>Information processing and planned flexibility.</td>
+                <td>Multi-respondent firm study of rapid validity testing.</td>
+                <td>1,022 informants across 129 firms.</td>
+                <td>The study links iterative testing across user, technical and commercial assumptions to meeting internal innovation objectives.</td>
+                <td>Performance measures cover project-portfolio quality, time and budget. Market success was outside those measures.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1109/COG60054.2024.10645581">A Tabletop Game to Study Business Wargaming in the P-LEO SATCOM Marketplace</a></th>
                 <td>Qureshi, Gleason, Rao, Mulder, Tauritz &amp; Guzzetti</td>
                 <td>2024</td>
                 <td>Business wargaming and market competition</td>
@@ -393,7 +499,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1016/j.agsy.2018.05.005">Genealogy of design reasoning in agronomy: Lessons for supporting the design of agricultural systems</a><br><small><a href="https://www.scopus.com/pages/publications/85047222779">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1016/j.agsy.2018.05.005">Genealogy of design reasoning in agronomy: Lessons for supporting the design of agricultural systems</a></th>
                 <td>Salembier, Segrestin, Berthet, Weil &amp; Meynard</td>
                 <td>2018</td>
                 <td>Design theory and design regimes</td>
@@ -404,7 +510,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1080/09537320902750590">Business wargaming Developing foresight within a strategic simulation</a><br><small><a href="https://www.scopus.com/pages/publications/67650902159">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1080/09537320902750590">Business wargaming Developing foresight within a strategic simulation</a></th>
                 <td>Schwarz</td>
                 <td>2009</td>
                 <td>Organisational foresight and strategic simulation</td>
@@ -415,7 +521,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1108/17515631111130095">Ex ante strategy evaluation The case for business wargaming</a><br><small><a href="https://www.scopus.com/pages/publications/80455132201">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1108/17515631111130095">Ex ante strategy evaluation The case for business wargaming</a></th>
                 <td>Schwarz</td>
                 <td>2011</td>
                 <td>Ex ante strategy evaluation and managerial mental models</td>
@@ -426,7 +532,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1016/j.futures.2013.06.002">Business wargaming for teaching strategy making</a><br><small><a href="https://www.scopus.com/pages/publications/84882831164">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1016/j.futures.2013.06.002">Business wargaming for teaching strategy making</a></th>
                 <td>Schwarz</td>
                 <td>2013</td>
                 <td>Management education and experiential strategy learning</td>
@@ -448,7 +554,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1016/B978-0-443-13701-3.00474-6">Business Wargaming</a><br><small><a href="https://www.scopus.com/pages/publications/105029613971">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1016/B978-0-443-13701-3.00474-6">Business Wargaming</a></th>
                 <td>Schwarz &amp; Oriesek</td>
                 <td>Pending verification</td>
                 <td>Competitive dynamics and collective sensemaking</td>
@@ -459,7 +565,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://arxiv.org/html/2605.00280v1">How Designers Envision Value-Oriented AI Concepts with Generative AI</a><br><small><a href="https://www.scopus.com/pages/publications/105042874917">Scopus record</a></small></th>
+                <th scope="row"><a href="https://arxiv.org/html/2605.00280v1">How Designers Envision Value-Oriented AI Concepts with Generative AI</a></th>
                 <td>Sinlapanuntakul, Dangol, Xue &amp; Zachry</td>
                 <td>2026</td>
                 <td>Reflection-in-action and values in design</td>
@@ -470,7 +576,7 @@
                 <td>Full text of author preprint assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1007/978-3-032-43525-5_25">Simulating Stakeholder Dynamics in MLOps: An LLM-Agent-Based Serious Game for Collaborative Learning</a><br><small><a href="https://www.scopus.com/pages/publications/105057876210">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1007/978-3-032-43525-5_25">Simulating Stakeholder Dynamics in MLOps: An LLM-Agent-Based Serious Game for Collaborative Learning</a></th>
                 <td>Slupczynski, Veltrup &amp; Decker</td>
                 <td>2027 (online 2026)</td>
                 <td>Serious games and negotiated governance</td>
@@ -481,7 +587,7 @@
                 <td>Full text assessed</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1109/ICHORA65333.2025.11017175">A Digitalized Business Wargame Model for Foresight-based Future Planning and Decision-Making</a><br><small><a href="https://www.scopus.com/pages/publications/105008422606">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1109/ICHORA65333.2025.11017175">A Digitalized Business Wargame Model for Foresight-based Future Planning and Decision-Making</a></th>
                 <td>Toraman, Obuz, Durukan Kaya &amp; Solak</td>
                 <td>2025</td>
                 <td>Corporate foresight and scenario planning</td>
@@ -492,7 +598,7 @@
                 <td>Abstract only</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://doi.org/10.1080/09537325.2025.2506122">On the role of intelligence and business wargaming in developing foresight</a><br><small><a href="https://www.scopus.com/pages/publications/105005513077">Scopus record</a></small></th>
+                <th scope="row"><a href="https://doi.org/10.1080/09537325.2025.2506122">On the role of intelligence and business wargaming in developing foresight</a></th>
                 <td>Werro, Nitzl &amp; Borghoff</td>
                 <td>2025</td>
                 <td>Competitive intelligence and corporate foresight</td>
@@ -500,6 +606,17 @@
                 <td>Published examples and exercises at CISS</td>
                 <td>Wargaming can expose intelligence gaps and turn information into questions for strategy testing.</td>
                 <td>Illustrative cases do not establish comparative effectiveness.</td>
+                <td>Full text assessed</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://doi.org/10.1016/j.destud.2013.01.002">Collaborative problem–solution co-evolution in creative design</a></th>
+                <td>Wiltschnig, Christensen &amp; Ball</td>
+                <td>2013</td>
+                <td>Collaborative co-evolution and epistemic uncertainty.</td>
+                <td>Observational analysis of concept-generation meetings.</td>
+                <td>Five core members of one multidisciplinary product design team.</td>
+                <td>Problem and solution transitions recurred and were often initiated by the team leader. Episodes were associated with expressions of uncertainty.</td>
+                <td>Single team and project. The observed associations do not establish which events caused reframing.</td>
                 <td>Full text assessed</td>
               </tr>
             </tbody>
@@ -512,27 +629,32 @@
       <p class="eyebrow">Step 5</p>
       <div class="resilience-copy">
         <h2 id="synthesis-title">Theme Coding</h2>
-        <p>This interim synthesis draws on 16 included Scopus reports and four full texts from the targeted Crilly search. Eight Scopus reports are awaiting full-text verification.</p>
+        <p>The 29 papers included so far raise a common question. How can we tell whether a designer has reconsidered a product decision when their choice stays the same?</p>
 
-        <h3>Business wargaming and competitive foresight</h3>
-        <p><strong>Agreement.</strong> Schwarz (<a href="https://doi.org/10.1080/09537320902750590">2009</a>, <a href="https://doi.org/10.1108/17515631111130095">2011</a>) and <a href="https://doi.org/10.1016/j.futures.2018.10.001">Schwarz, Ram and Rohrbeck (2019)</a> describe competitive role-play as a way to expose assumptions about how rivals might respond. <a href="https://doi.org/10.1080/09537325.2025.2506122">Werro, Nitzl and Borghoff (2025)</a> add that play can reveal gaps in the intelligence used to make those assumptions. <a href="https://doi.org/10.1109/COG60054.2024.10645581">Qureshi and colleagues (2024)</a> show how a tabletop game can represent different market strategies and let players explore their consequences.</p>
-        <p><strong>Where the evidence differs.</strong> <a href="https://doi.org/10.1007/978-3-031-36224-8_6">Oriesek and Song (2023)</a> recount classroom teams anticipating later market developments. <a href="https://doi.org/10.1016/j.futures.2018.10.001">Schwarz, Ram and Rohrbeck’s financial-services case</a> provides stronger support for identifying plausible entrants and industry changes than for forecasting specific competitive moves. <a href="https://doi.org/10.1016/j.futures.2013.06.002">Schwarz (2013)</a> reports that feedback helped students account for interconnected market factors. <a href="https://doi.org/10.1007/978-3-030-72132-9_19">Kowalik (2021)</a> shows that practitioners value games for decision support. Together, these studies support using games to explore responses and surface assumptions. Forecast accuracy and improvements in real decisions remain open questions.</p>
-        <p><strong>Implication for the thesis.</strong> Define the market conditions before play, then examine what each rival move makes the designer reconsider. Use the debrief to distinguish a plausible response from evidence about what a real competitor would do.</p>
+        <h3>Reframing the problem</h3>
+        <p><strong>Agreement.</strong> Exploring a solution can change how a designer understands the problem. <a href="https://doi.org/10.1016/S0142-694X(01)00009-6">Dorst and Cross (2001)</a> observed this in individual designers, and <a href="https://doi.org/10.1016/j.destud.2013.01.002">Wiltschnig et al. (2013)</a> traced it in team discussions. <a href="https://doi.org/10.1016/j.destud.2023.101219">Cash et al. (2023)</a> connect shifts in reasoning to perceived uncertainty. <a href="https://doi.org/10.1016/j.agsy.2018.05.005">Salembier et al. (2018)</a> show how the tools and relationships available to designers also shape which alternatives they see.</p>
+        <p><strong>Tension.</strong> <a href="https://doi.org/10.1007/978-1-4471-4111-2_3">Goldschmidt (2013)</a> tracked shifts between a design’s form and the reasons for it. <a href="https://doi.org/10.3390/app10186303">Martinec et al. (2020)</a> found that teams used similar reasoning activities while exploring both problems and solutions. A change of topic alone gives weak evidence of reframing. <a href="https://doi.org/10.1016/j.sheji.2021.07.003">Crilly (2021a)</a> and <a href="https://www.designsociety.org/publication/24204/a_new_approach_of_innovative_design_an_introduction_to_c-k_theory">Hatchuel and Weil (2003)</a> offer a more specific test. What changed in the designer’s understanding of the problem, the concept or the knowledge needed to develop it?</p>
+        <p><strong>Implications.</strong> A designer can keep the same concept while revising who it serves or which need it addresses. Comparing the initial and final concepts alone can miss that shift.</p>
 
-        <h3>How AI agents behave in strategic simulations</h3>
-        <p><strong>Agreement.</strong> <a href="https://doi.org/10.1007/978-3-032-43525-5_25">Slupczynski, Veltrup and Decker (2027, online 2026)</a> show that role-based agents can engage participants in trade-offs among conflicting stakeholder priorities. <a href="https://doi.org/10.1061/JMENEA.MEENG-7144">Heo, Ahn and Park (2026)</a> show that agents can adapt to one another over repeated simulated bids. In both studies, the rules, information available and instructions shape the interaction.</p>
-        <p><strong>Tension.</strong> <a href="https://doi.org/10.1007/978-3-032-43525-5_25">The MLOps study</a> reports gains on a short knowledge test, while its automated persona checks mainly capture compliance with role instructions. In <a href="https://doi.org/10.1061/JMENEA.MEENG-7144">the bidding study</a>, small changes to instructions could shift competitive behaviour and produce outcomes resembling tacit collusion. A convincing exchange can therefore coexist with sensitivity to how the agent was configured. The studies evaluate different outcomes and offer no direct comparison of AI and human competitors.</p>
-        <p><strong>Implication for the thesis.</strong> Give the AI competitor an explicit goal, resources and information limits. Record the move it makes and check whether it follows those constraints before interpreting the designer’s response.</p>
+        <h3>Persistence and fixation</h3>
+        <p><strong>Agreement.</strong> Prior experience can narrow the options people consider. <a href="https://doi.org/10.1016/j.destud.2015.01.002">Crilly (2015)</a> found that designers recalled ruling out approaches after earlier failures. <a href="https://doi.org/10.1016/j.destud.2019.07.003">Crilly and Moroşanu Firth (2019)</a> showed that even a successful breakthrough could become a later obstacle. <a href="https://doi.org/10.1080/09537320902750590">Schwarz (2009)</a> describes a similar risk when managers interpret weak signals about rivals through existing beliefs.</p>
+        <p><strong>Tension.</strong> The same commitment that limits exploration can sustain progress. In <a href="https://doi.org/10.1080/21650349.2017.1362359">Crilly’s interviews with entrepreneurs and advisers (2018)</a>, evidence of market demand helped people judge when to change direction. <a href="https://doi.org/10.1111/jpim.12136">Eling et al. (2014)</a> propose that the value of intuition and analysis depends on the decision at hand. Across 129 firms, <a href="https://doi.org/10.1111/jpim.12585">Peña Häufler et al. (2021)</a> linked rapid testing of assumptions to stronger internal innovation performance. The firm-level finding leaves open whether an individual designer was right to persist.</p>
+        <p><strong>Implications.</strong> Keeping a product direction can reflect either fixation or a reasoned commitment. The distinction depends on how the designer weighs alternatives and responds to evidence that challenges the original choice.</p>
 
-        <h3>How designers revisit assumptions</h3>
-        <p><strong>Agreement.</strong> <a href="https://doi.org/10.3390/app10186303">Martinec and colleagues</a> (2020) and <a href="https://doi.org/10.1007/978-1-4471-4111-2_3">Goldschmidt (2013)</a> show recurring shifts between ways of reasoning during design. <a href="https://www.designsociety.org/publication/24204/a_new_approach_of_innovative_design_an_introduction_to_c-k_theory">Hatchuel and Weil (2003)</a> explain conceptually how new knowledge can open up new directions and how a concept can trigger further inquiry. <a href="https://doi.org/10.1016/j.agsy.2018.05.005">Salembier and colleagues (2018)</a> extend this view by showing how tools, representations and relationships shape the alternatives designers consider.</p>
-        <p><strong>Where the evidence differs.</strong> <a href="https://doi.org/10.3390/app10186303">Martinec and colleagues</a> found that analysis, synthesis and evaluation occurred in both problem and solution exploration, challenging rigid models that assign activities to a single stage. <a href="https://arxiv.org/html/2605.00280v1">Sinlapanuntakul and colleagues (2026)</a> observed practising designers reconsidering concepts and values during brief AI-assisted ideation. <a href="https://doi.org/10.1145/3750069.3750098">Cavallin’s (2025)</a> pilot suggests that prompts can help design students reflect on bias, with most survey shifts statistically inconclusive and changes to design outcomes unverified. These studies capture different levels of change, from switching modes of reasoning to articulating a concern or revising a concept.</p>
-        <p><strong>Implication for the thesis.</strong> Compare the initial and final rationale alongside the decision. Track which assumption changed, what triggered that change and what evidence the designer still needs. A designer can retain the same direction while substantially revising the rationale.</p>
+        <h3>AI challenges and independent judgement</h3>
+        <p><strong>Agreement.</strong> AI can prompt people to question an initial judgement. <a href="https://doi.org/10.1145/3449287">Buçinca et al. (2021)</a> found that requiring deliberation reduced acceptance of incorrect AI advice. In open-ended design work, <a href="https://doi.org/10.1145/3689042">Arzberger et al. (2024)</a> and <a href="https://arxiv.org/html/2605.00280v1">Sinlapanuntakul et al. (2026)</a> observed designers questioning assumptions and values when AI outputs surprised them.</p>
+        <p><strong>Tension.</strong> More scrutiny can come at a cost. Participants in <a href="https://doi.org/10.1145/3449287">Buçinca et al. (2021)</a> liked some of the more effective interventions less. In <a href="https://doi.org/10.1145/3816954">Lee et al. (2026)</a>, AI counterarguments encouraged flexible discussion, while AI-mediated messages increased minority participation but reduced perceived psychological safety. <a href="https://doi.org/10.1145/3750069.3750098">Cavallin (2025)</a> found that students reported greater awareness of bias, although most measured changes were inconclusive. These studies give different answers depending on whether success means accuracy, participation or reflection.</p>
+        <p><strong>Implications.</strong> An AI challenge may prompt reflection while making the experience less comfortable. Whether that reflection improves an early product decision remains unclear, especially when several options are plausible.</p>
 
-        <h3>Reframing, fixation and justified persistence</h3>
-        <p><strong>Agreement.</strong> <a href="https://doi.org/10.1016/j.sheji.2021.07.003">Crilly’s Part I</a> and <a href="https://doi.org/10.3390/app10186303">Martinec and colleagues</a> (2020) both support examining problem and solution representations as they develop during design. Crilly’s <a href="https://doi.org/10.1016/j.destud.2015.01.002">2015 interviews</a> and <a href="https://doi.org/10.1080/21650349.2017.1362359">2018 pivot study</a> show how prior experience and commitment can shape the alternatives people consider. That complements <a href="https://doi.org/10.1080/09537320902750590">Schwarz’s (2009)</a> account of how mental models can filter out weak competitive signals.</p>
-        <p><strong>Tension.</strong> <a href="https://doi.org/10.1016/j.destud.2015.01.002">The fixation work</a> identifies the risk of overlooking viable alternatives. <a href="https://doi.org/10.1080/21650349.2017.1362359">The pivot study</a> also shows why commitment can help a team make progress under uncertainty. Keeping a direction can be justified by the evidence, and revising it can be premature. <a href="https://doi.org/10.1016/j.sheji.2021.07.004">Part II</a> adds that a move and a response can influence each other unevenly. A single rival move can prompt reframing, while evidence of reciprocal change within the game would require observing what happens as each side responds to the other.</p>
-        <p><strong>Implication for the thesis.</strong> Record changes to the problem frame, the proposed direction and the reasons for the decision. For example, a rival discount might prompt a designer to redefine the target customer while retaining the same feature. Code that as a change in framing even if the feature decision stays the same.</p>
+        <h3>Credibility of an AI rival</h3>
+        <p><strong>Agreement.</strong> An agent’s instructions shape how it behaves. <a href="https://doi.org/10.1007/978-3-032-43525-5_25">Slupczynski et al. (2027, online 2026)</a> used assigned roles to simulate competing stakeholder priorities. <a href="https://doi.org/10.1061/JMENEA.MEENG-7144">Heo et al. (2026)</a> found that changing instructions could alter how bidding agents competed, sometimes producing prices consistent with tacit collusion.</p>
+        <p><strong>Tension.</strong> The stakeholder simulation checked whether agents followed their assigned roles. The bidding study examined how their behaviour changed over repeated interactions. <a href="https://doi.org/10.1016/j.sheji.2021.07.004">Crilly (2021b)</a> also distinguishes reciprocal influence from a one-way response. A single move reveals how the designer responds, while mutual adaptation requires several exchanges.</p>
+        <p><strong>Implications.</strong> Following the rules of a simulation is only one part of credibility. A designer may still doubt that a real competitor would make the same move with the resources available.</p>
+
+        <h3>Competitive learning and prediction</h3>
+        <p><strong>Agreement.</strong> A wargame can expose gaps in a team’s assumptions about competitors. <a href="https://doi.org/10.1108/17515631111130095">Schwarz (2011)</a> explains how role-play can challenge expectations, <a href="https://doi.org/10.1109/COG60054.2024.10645581">Qureshi et al. (2024)</a> demonstrate how game rules let players explore competing strategies, and <a href="https://doi.org/10.1080/09537325.2025.2506122">Werro et al. (2025)</a> show how play can reveal missing market intelligence.</p>
+        <p><strong>Tension.</strong> <a href="https://doi.org/10.1016/j.futures.2013.06.002">Schwarz (2013)</a> observed students connecting market factors after feedback. <a href="https://doi.org/10.1007/978-3-030-72132-9_19">Kowalik (2021)</a> found that practitioners commonly used games for decision support. <a href="https://link.springer.com/chapter/10.1007/978-3-031-36224-8_6">Oriesek and Song (2023)</a> describe limited feedback on real-world outcomes, and <a href="https://doi.org/10.1016/j.futures.2018.10.001">Schwarz et al. (2019)</a> offer stronger evidence for identifying possible market entrants than for anticipating their specific moves.</p>
+        <p><strong>Implications.</strong> A simulated move can reveal which market assumptions need testing. It remains unclear how practising designers decide which assumptions warrant further evidence before they commit to a product direction.</p>
       </div>
     </section>
 
@@ -540,20 +662,10 @@
       <p class="eyebrow">Step 6</p>
       <div class="resilience-copy">
         <h2 id="gap-title">Gap</h2>
-        <h3>What is missing?</h3>
-        <p>In the papers assessed so far, business wargaming studies explain how to stage competitive moves, AI simulation studies examine how agents behave or support learning, and design studies trace how people rethink problems and concepts. The link between those strands remains underexplored. We have limited direct evidence of how practising designers interpret a move made by an AI competitor and use it to reconsider an early product decision.</p>
-
-        <h3>Where is the evidence weak or untested?</h3>
-        <ul class="thesis-review-topics">
-          <li><strong>From play to reasoning.</strong> Business wargaming studies describe the value of exploring rival responses, with limited evidence tracing a specific move to a change in a participant’s assumptions or reasoning.</li>
-          <li><strong>From role compliance to plausible competition.</strong> An AI agent can follow its role brief and still make a move whose credibility depends on how its goals, resources and information are specified. The reviewed simulations leave open how practising designers judge and act on such a move.</li>
-          <li><strong>From reflection to a decision.</strong> Design studies capture shifts in reasoning, and some AI studies capture perceived awareness or changes to concepts. The connection between a specific competitive move, the interpretation of new evidence and the decision to retain, revise or defer a product direction is still untested in the reviewed studies.</li>
-        </ul>
-
-        <h3>What this thesis contributes</h3>
-        <p><a href="https://doi.org/10.1016/j.sheji.2021.07.003">Crilly’s work</a> sharpens what the gap asks us to observe. The reviewed papers leave open whether a plausible AI rival move leads a practising designer to reframe the problem, change the proposal, reconsider the evidence or articulate a stronger reason to persist. The study will trace those responses within an early product decision.</p>
-        <p>I’m developing a business wargame in which a practising designer makes an early product decision for a fictional startup and an AI agent plays a competitor. I’ll compare the designer’s initial decision and rationale with their response after the rival move. The analysis will trace which assumptions they revisit, what they treat as evidence, what information they still need, and why they retain, revise or defer the decision.</p>
-        <p>The intended contribution is an empirical account of how practising designers reason through AI-generated competitive moves, together with a documented procedure for eliciting and analysing those responses. The gap is provisional while eight reports await full-text verification.</p>
+        <p>The studies reviewed so far offer limited direct evidence of how practising designers interpret an AI competitor’s move and use it to reconsider a specific product decision. What makes a move credible enough to question an assumption? What evidence would a designer need before acting on it?</p>
+        <h3>What this thesis aims to contribute</h3>
+        <p>In a business wargame, each designer will choose a product direction for a fictional startup. I’ll compare their reasoning before and after the AI rival acts, then ask what influenced their decision to retain, revise or defer that choice.</p>
+        <p>I aim to document how designers interpret competitive change and develop a procedure for tracing changes in their reasoning, including cases where the decision stays the same. This gap is provisional while full-text checks continue.</p>
       </div>
     </section>
 
