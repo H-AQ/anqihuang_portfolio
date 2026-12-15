@@ -194,6 +194,20 @@ const portfolio = {
       color: "#e9edf4"
     },
     {
+      title: "Foresight and Backcasting: Future of Travelling for Millennials",
+      type: "projects",
+      group: "masters",
+      layout: "wide",
+      displayOrder: 5,
+      year: "2025 · 7 weeks",
+      summary: "We explored how millennials might travel in 2040 and mapped three stages for HyperPod to evolve from an airport cabin into a vehicle for land and water.",
+      link: "project-future-travel.html",
+      linkLabel: "Explore HyperPod",
+      tags: ["Foresight", "Backcasting", "Strategic design"],
+      heroImage: "assets/hyperpod/magazine-1.jpg", heroImageAlt: "HyperPod travelling through a city", heroImageCrop: "left-pod",
+      color: "#cde5ef"
+    },
+    {
       title: "Powering Resilience",
       type: "projects",
       group: "masters",
@@ -344,8 +358,8 @@ function renderProjectCard(project, index, total) {
     ? `<div class="card-photo-gallery">${project.gallery.map((photo, index) => `<img class="card-gallery-image${index === 0 ? " is-main" : ""}" src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt || "")}">`).join("")}</div>`
     : "";
   const heroVisual = project.heroImage
-    ? project.heroImageCrop === "upper-left"
-      ? `<div class="card-cover-crop"><img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroImageAlt || "")}"></div>`
+    ? ["upper-left", "left-pod"].includes(project.heroImageCrop)
+      ? `<div class="card-cover-crop card-cover-crop--${project.heroImageCrop}"><img src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroImageAlt || "")}"></div>`
       : `<img class="card-cover" src="${escapeHtml(project.heroImage)}" alt="${escapeHtml(project.heroImageAlt || "")}">`
     : "";
   const visual = heroVisual || gallery || (project.image
