@@ -292,6 +292,8 @@
 
 
 .hero-copy{grid-column:1/-1;max-width:760px}
+.home-hero { column-gap: clamp(24px, 4vw, 64px); }
+.home-hero .hero-copy { grid-column: auto; }
 .hero .intro{max-width:600px}
 .cv-contact {
   margin: 8px 0 0;
