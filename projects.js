@@ -50,6 +50,20 @@ const portfolio = {
       archived: true
     },
     {
+      title: "Pearly Lustre",
+      type: "projects",
+      group: "work",
+      layout: "wide",
+      year: "2021–2022",
+      summary: "I designed monthly jewellery sets, including one selected for a Formula 1 collaboration, and developed a custom ordering workflow.",
+      tags: ["Jewellery design", "Service design"],
+      color: "#e9ded4",
+      heroImage: "assets/pearly-lustre/IMG_3199.jpg",
+      heroImageAlt: "Pearly Lustre Formula 1 collaboration",
+      link: "project-pearly-lustre.html",
+      linkLabel: "Explore the project"
+    },
+    {
       title: "Audio Medical Packaging",
       type: "projects",
       group: "school",
@@ -339,14 +353,15 @@ function renderProjects() {
       return projectYear(b) - projectYear(a);
     });
     const info = groupInfo[group];
-    if (!groupProjects.length) {
-      if (group === "work" && (activeFilter === "all" || activeFilter === "projects") && !query && !activeTag && !activeTopic) {
-        return `<section class="project-group" aria-label="${escapeHtml(info.title)}"><h3 class="project-group-title">${escapeHtml(info.title)}</h3><div class="work-archive-note"><p>My work portfolio is available upon request.</p></div></section>`;
-      }
-      return "";
-    }
+    const showWorkNote = group === "work" && (groupProjects.length > 0 ||
+      ((activeFilter === "all" || activeFilter === "projects") && !query && !activeTag && !activeTopic));
+    if (!groupProjects.length && !showWorkNote) return "";
+    const workNote = showWorkNote
+      ? '<div class="work-archive-note"><p>Please <a href="mailto:anqi.psd@gmail.com">email me</a> for details about my work at Frasers Property Limited (2022&ndash;2025).</p></div>'
+      : "";
     const cards = groupProjects.map(project => renderProjectCard(project, displayIndex++, visible.length)).join("");
-    return `<section class="project-group" aria-label="${escapeHtml(info.title)}"><h3 class="project-group-title">${escapeHtml(info.title)}</h3><div class="${info.className}">${cards}</div></section>`;
+    const cardGrid = cards ? `<div class="${info.className}">${cards}</div>` : "";
+    return `<section class="project-group" aria-label="${escapeHtml(info.title)}"><h3 class="project-group-title">${escapeHtml(info.title)}</h3>${workNote}${cardGrid}</section>`;
   }).join("");
   syncTagButtons();
 }
