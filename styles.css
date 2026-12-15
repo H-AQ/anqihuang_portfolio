@@ -228,7 +228,7 @@
 @media(max-width:750px){.corol-exhibitions{padding:65px 7% 72px}.corol-exhibitions-heading{align-items:flex-start;flex-direction:column;gap:15px}.corol-exhibitions-heading>p{max-width:560px}.corol-exhibition-grid{grid-template-columns:1fr;gap:12px}.corol-exhibition-card{padding:18px}.corol-exhibition-card>p{min-height:0}}
 /* Equal three-column grouping for every project section */
 .school-grid,.masters-grid,.exhibition-grid,.work-grid,.talks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.work-archive-note{min-height:145px;display:grid;place-items:center;padding:32px;border:1px solid var(--line);background:#eeeee7;text-align:center}.work-archive-note p{margin:0;color:var(--ink);font:500 clamp(20px,2.4vw,30px)/1.3 var(--serif)}
+.work-archive-note{padding:16px 20px;border:1px solid var(--line);background:#eeeee7}.work-archive-note p{margin:0;color:var(--muted);font:400 14px/1.5 var(--sans)}.work-archive-note a{color:inherit;text-underline-offset:.18em}.work-archive-note + .work-grid{margin-top:24px}
 .project-end-link{padding:28px 11% 52px;border-top:1px solid var(--line)}
 @media(max-width:750px){.project-end-link{padding:24px 7% 42px}}
 .publication-grid{display:grid;grid-template-columns:1fr;gap:14px}
